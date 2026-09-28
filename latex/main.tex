@@ -1,0 +1,731 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath,amssymb}
+\usepackage{optidef}
+\usepackage[style=authoryear, backend=biber, natbib=true,
+uniquelist=false, uniquename=false, dashed=false,
+sorting=nyt, maxbibnames=99, minbibnames=99]{biblatex}
+
+% ---------------------------------------------------------------
+% Journal of Asset Management bibliography style
+% Surname, F., and I. Lastname. Year. Title. Journal Vol(No): Pages.
+% No bold, no parens around year, trailing period after pages.
+% ---------------------------------------------------------------
+
+% --- Name format: "Surname, F." ---
+\DeclareNameAlias{sortname}{family-given}
+\DeclareNameAlias{default}{family-given}
+
+% --- Suppress the automatic year that authoryear appends after author ---
+% authoryear prints year via labeldate+extradate right after the author;
+% we blank it out so our drivers can place the year explicitly.
+\renewbibmacro*{date+extradate}{}
+\renewbibmacro*{labeldate+extradate}{}
+
+% --- Field formats ---
+% Article title: plain
+\DeclareFieldFormat[article]{title}{#1}
+% Journal: italics
+\DeclareFieldFormat[article]{journaltitle}{\mkbibemph{#1}}
+% Book title: italics
+\DeclareFieldFormat[book]{title}{\mkbibemph{#1}}
+\DeclareFieldFormat[misc]{title}{#1}
+% Volume: plain (not bold)
+\DeclareFieldFormat[article]{volume}{#1}
+% Number: in parens
+\DeclareFieldFormat[article]{number}{\mkbibparens{#1}}
+% Pages: no "pp." prefix
+\DeclareFieldFormat{pages}{#1}
+
+% --- Article driver ---
+% Surname, F., and I. Lastname. Year. Title. Journal Vol(No): Pages.
+\DeclareBibliographyDriver{article}{%
+	\usebibmacro{bibindex}%
+	\usebibmacro{begentry}%
+	\usebibmacro{author}%
+	\addperiod\space
+	\printfield{year}%
+	\addperiod\space
+	\printfield{title}%
+	\addperiod\space
+	\printfield{journaltitle}%
+	\addspace
+	\printfield{volume}%
+	\printfield{number}%
+	\addcolon\space
+	\printfield{pages}%
+	\addperiod
+	\usebibmacro{finentry}%
+}
+
+% --- Book driver ---
+% Surname, F. Year. Title. Publisher.
+\DeclareBibliographyDriver{book}{%
+	\usebibmacro{bibindex}%
+	\usebibmacro{begentry}%
+	\usebibmacro{author}%
+	\addperiod\space
+	\printfield{year}%
+	\addperiod\space
+	\printfield{title}%
+	\addperiod\space
+	\printlist{publisher}%
+	\addperiod
+	\usebibmacro{finentry}%
+}
+
+% --- Misc/working paper driver ---
+\DeclareBibliographyDriver{misc}{%
+	\usebibmacro{bibindex}%
+	\usebibmacro{begentry}%
+	\usebibmacro{author}%
+	\addperiod\space
+	\printfield{year}%
+	\addperiod\space
+	\printfield{title}%
+	\addperiod\space
+	\printfield{howpublished}%
+	\addperiod
+	\usebibmacro{finentry}%
+}
+
+% --- Suppress unused fields ---
+\AtEveryBibitem{%
+	\clearfield{doi}%
+	\clearfield{url}%
+	\clearfield{urldate}%
+	\clearfield{eprint}%
+	\clearfield{eprinttype}%
+	\clearfield{note}%
+	\clearfield{issn}%
+	\clearfield{isbn}%
+	\clearfield{abstract}%
+	\clearfield{keywords}%
+	\clearfield{month}%
+	\clearfield{edition}%
+	\clearlist{language}%
+	\clearlist{location}%
+	\clearfield{address}%
+	\clearfield{series}%
+	\clearfield{pagetotal}%
+	\clearfield{shortjournal}%
+	\clearfield{pubstate}%
+}
+% Spacing between entries
+\setlength{\bibitemsep}{6pt}
+\setlength{\bibhang}{2em}
+
+% Redefine \cite to print ONLY the year, hyperlinked with a green box
+\DeclareCiteCommand{\cite}
+{}
+{\bibhyperref{\printfield{year}}}
+{\multicitedelim}
+{}
+% Keep \citeyear as alias
+\let\citeyear\cite
+\addbibresource{ivol_contribution.bib}
+\usepackage[toc,page]{appendix}
+\usepackage{mathtools}
+\usepackage{pgfplotstable}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{bm}
+\usepackage{authblk}
+\usepackage{hyperref}
+
+\newcommand\numberthis{\addtocounter{equation}{1}\tag{\theequation}}
+
+\begin{document}
+	
+	\title{On the Structure of Risk Contribution: A Leave-One-Out Decomposition into Inherent and Correlation Risk}
+	
+	\author[1]{Nolan Alexander}
+	\author[2]{Frank Fabozzi}
+	\affil[1]{University of Virginia's School of Engineering and Applied Sciences, Charlottesville, VA. Contact: nka5we@virginia.edu}
+	\affil[2]{Johns Hopkins University’s Carey Business School, Baltimore, MD.
+		Contact: fabozzi321@aol.com}
+	
+	\date{}
+	
+	\maketitle
+	
+	\begin{abstract}
+		\noindent This paper develops a decomposition of standard Risk Contribution (RC) into two economically interpretable components: inherent risk and correlation risk. Using a leave-one-out representation, each position's RC separates into a term reflecting its own volatility contribution independent of the portfolio and a term capturing its covariance with the remainder of the portfolio. The inherent component is always positive, arising from the intrinsic volatility of the position, while the correlation component may amplify or mitigate total portfolio risk depending on how the position moves relative to other holdings. Because the decomposition operates within standard RC, it preserves the property of strict additivity. This separation provides diagnostic insight not visible from aggregate risk contributions alone. It distinguishes whether a position contributes risk because it is volatile in isolation or because it is highly correlated with the rest of the portfolio, and it clarifies when a negatively correlated position functions as an effective hedge. Two approaches to time-series analysis are presented to track how inherent and correlation risk evolve across market regimes, revealing whether changes in portfolio risk during stress periods are driven by volatility shocks, correlation shifts, or both. Empirical illustrations suggest that the decomposition provides stable, transparent, and easily implementable risk diagnostics that can support portfolio risk reporting, stress testing, and performance attribution.
+	\end{abstract}
+	
+	\noindent Keywords: risk attribution; risk contribution; incremental volatility; iVol; portfolio risk management; covariance estimation; additive risk decomposition
+	
+	\section{Introduction}
+	
+	Risk attribution lies at the core of portfolio management, enabling investors to understand how each position contributes to total portfolio volatility. Traditional measures such as Incremental Volatility (iVol) and Risk Contribution (RC) have become standard tools, but each presents important limitations. iVol provides an intuitive ``leave-one-out'' interpretation, measuring how portfolio volatility changes when an asset is removed. It is not additive, however, as the individual contributions do not sum to total portfolio risk. RC, by contrast, is additive and widely used in optimization and reporting systems. Yet it does not directly reveal how each position alters total risk when adjusted or removed.
+	
+	Both iVol and RC report a single number per position. That number does not distinguish whether a position contributes risk because it is intrinsically volatile or because it is correlated with the rest of the portfolio. From a portfolio management perspective, those are different problems requiring different responses. A position that is risky in isolation calls for a reduction in exposure. A position that is risky because of its alignment with other holdings calls for diversification or offsetting positions. Standard risk contribution alone does not separate these cases.
+	
+	This paper shows that RC, expressed in a leave-one-out representation, admits a natural decomposition into two economically interpretable components: inherent risk and correlation risk. The inherent component reflects the position's own scaled variance. The correlation component captures its covariance with the remainder of the portfolio. We refer to this as the \textit{Inherent and Correlation Decomposition} (ICD). Because ICD is a decomposition of standard RC, it inherits strict additivity exactly. ICD is not a new risk measure, but rather a new way of interpreting an existing one.
+	
+	This decomposition provides several insights that are not visible from aggregate RC alone. It distinguishes whether portfolio risk is driven primarily by individual position volatility or by correlation structure, clarifies when negatively correlated positions function as effective hedges, and helps explain how risk evolves across different market environments. Empirical illustrations show how the framework can be used to interpret portfolio risk structure, identify diversification effects, and support hierarchical risk reporting. By providing an interpretable decomposition within the standard RC framework, the approach helps connect theoretical risk decomposition with practical portfolio risk diagnostics.
+	
+	The decomposition proposed here is additive and complements the multiplicative X-sigma-rho decomposition of Menchero and Davis (\cite{mencheroRiskContributionExposure2011}), with the detailed comparison developed in Section~\ref{sec:diagnostic_insight}.
+	
+	Unlike many theoretical constructs, the decomposition can be implemented with standard portfolio data and covariance estimates. It requires no specialized inputs beyond what standard risk systems already use.
+	
+	The paper makes two principal contributions. First, the paper shows that RC, in a leave-one-out representation, decomposes into inherent and correlation components that separate stand-alone risk from interaction risk at the position level. Second, the paper details the diagnostic value of this decomposition for hedging analysis, stress-period attribution, and hierarchical risk reporting.
+	
+	Supporting these contributions, we formally demonstrate the non-additivity of traditional iVol, examine the convergence behavior of the decomposition's components, and provide two methods for time-varying risk analysis across historical market regimes.
+	
+	The remainder of the paper is organized as follows. Section \ref{sec:lit_review} reviews related work on volatility-based risk decomposition. Section~\ref{sec:rc_loo} introduces the leave-one-out representation of RC. Section~\ref{sec:properties} presents properties of the decomposition including its additivity, inherent-correlation structure, diagnostic interpretation, statistical behavior, and temporal analysis. Section \ref{sec:empirical} illustrates the decomposition using multi-asset portfolios, and Section \ref{sec:conclusion} concludes with implications for practice and future research.
+	
+	\section{Review of Risk Models} \label{sec:lit_review}
+	
+	Portfolio risk modeling originates in the framework developed by Markowitz (\cite{markowitzPortfolioSelection1952a}), who introduced Modern Portfolio Theory (MPT). In this framework, portfolio risk is measured by the variance or volatility of portfolio returns, which depends on both individual asset volatilities and the covariance structure among assets. Diversification arises because imperfect correlations allow portfolio volatility to fall below the weighted average of individual asset volatilities. Accurate estimation of the covariance matrix is therefore central to both portfolio construction and risk measurement.
+	
+	Risk management practice subsequently introduced measures designed to capture extreme losses rather than overall volatility. One widely used measure is Value at Risk (VaR), introduced in the RiskMetrics framework developed by J.P. Morgan (\cite{RiskMetricsTechnicalDocument1996}). VaR represents the potential loss of a portfolio at a given confidence level over a specified time horizon. A related measure, Conditional Value at Risk (CVaR), measures the expected loss conditional on losses exceeding the VaR threshold. Both measures are widely used in institutional portfolio risk management and can be estimated using historical simulation, parametric approaches, or Monte Carlo simulation.
+	
+	While portfolio-level risk measures summarize total portfolio risk, they do not identify how individual assets contribute to that risk. For this reason, a number of marginal and incremental risk measures have been developed. Incremental volatility (iVol) measures the change in portfolio volatility when a specific asset is removed from the portfolio. Incremental Value at Risk (iVaR) similarly measures the change in portfolio VaR when that asset is removed. These measures provide a leave-one-out interpretation of risk contribution and therefore offer an intuitive way to assess how individual assets influence overall portfolio risk, as described by Dowd (\cite{dowdValueRiskNew1998a}).
+	
+	However, incremental measures have an important limitation. Because they rely on a leave-one-out calculation, the resulting contributions are not strictly additive. In other words, the sum of individual incremental volatilities does not necessarily equal total portfolio volatility, which we prove in Appendix~\ref{app:ivol_nonadditivity}. Mignacca and Fusai (\cite{mignaccaIncrementalVolatilityRelated2023}) develop analytical expressions that improve the computational efficiency of incremental volatility calculations. The non-additive nature of incremental risk measures remains, however, an inherent property.
+	
+	An alternative approach uses additive risk attribution based on the covariance structure of the portfolio. In this framework, an asset's contribution to portfolio risk is derived from its covariance with the portfolio return. Because these contributions sum to total portfolio risk, additive risk measures provide a consistent decomposition of portfolio volatility across assets. Grinold and Kahn (\cite{grinoldActivePortfolioManagement1999}) formalize this approach by developing RC, which expresses how much each asset contributes to total portfolio volatility. Menchero and Davis (\cite{mencheroRiskContributionExposure2011}) provide a multiplicative decomposition of RC into exposure, volatility, and correlation, known as X-sigma-rho.
+	
+	The present paper builds on this foundation by identifying a different decomposition of RC that separates stand-alone position risk from interaction risk with the rest of the portfolio, with the comparison to X-sigma-rho developed in Section~\ref{sec:diagnostic_insight}.
+	
+	Both incremental and additive risk measures depend critically on the estimation of the covariance matrix. Errors in estimating covariance matrices can significantly affect portfolio risk measurement and portfolio optimization, as shown by Chopra and Ziemba (\cite{chopraEffectErrorsMeans1993}). As a result, a substantial body of research has focused on improving covariance matrix estimation. Engle (\cite{engleTheoreticalEmpiricalProperties2001a}) develops multivariate GARCH models that capture time-varying volatility and correlations in financial returns. Ledoit and Wolf (\cite{ledoitImprovedEstimationCovariance2003b}) propose shrinkage estimators that reduce estimation error by combining the sample covariance matrix with a structured target. Other approaches use random matrix theory to separate signal from noise in high-dimensional covariance matrices, including Pafka and Kondor (\cite{pafkaEstimatedCorrelationMatrices2004a}) and Rosenow et al.\ (\cite{rosenowPortfolioOptimizationRandom2002}). These methods are particularly relevant when the number of assets is large relative to the number of return observations.
+	
+	The leave-one-out representation of RC proposed in this paper builds on these strands of research by providing an interpretable decomposition of an established additive risk measure. The representation preserves the additive properties of RC while exposing a leave-one-out covariance term that connects RC directly to iVol. This allows risk to be decomposed into inherent and correlation risk that provide insight into sources of risk and the mechanics of hedging.
+	
+	\section{A Leave-One-Out Representation of RC} \label{sec:rc_loo}
+	
+	Additivity, which allows individual security contributions to sum to total portfolio risk, is an important property for a risk measure to have. Non-additive measures like iVol must be interpreted in isolation, since their values do not sum consistently to a portfolio total. This creates difficulties when managing positions across a portfolio. An additive measure allows for hierarchical decomposition across levels such as asset class, region, sector, and strategy. At any level, additivity allows direct comparison between elements (for example, how much more the Equities asset class contributes to risk than Fixed Income). It also conveys the proportion of risk that any element contributes to a higher-level aggregate.
+	
+	RC is strictly additive, and this section derives a leave-one-out representation of RC. Let $N$ denote the set of asset indices in the portfolio $p$, and let $a \in N$ denote an individual asset. Let $\sigma_p$ denote the volatility of the portfolio and $\sigma_{p\backslash \{a\}}$ denote the volatility of the portfolio with asset $a$ removed. The iVol of an asset is defined as the difference of the portfolio volatility and the volatility of the portfolio leaving out that asset:
+	
+	\begin{equation} \label{eq:ivol_def}
+		\text{iVol}(a) = \sigma_p - \sigma_{p\backslash \{a\}}. \\
+	\end{equation}
+	
+	\noindent Let $w_a$ and $r_a$ denote the weight and return of asset $a$ respectively, and let $r_p$ denote the return of the portfolio. Mignacca and Fusai (\cite{mignaccaIncrementalVolatilityRelated2023}) show that iVol can be reformulated as
+	
+	\begin{equation} \label{eq:mignacca_fusai}
+		\text{iVol}(a) =\sigma_p - \frac{\sqrt{\sigma_p^2 + w_a^2 \sigma_a^2 - 2w_a \text{cov}(r_a, r_p)}}{1-w_a}. \\
+	\end{equation}
+	
+	\noindent The risk contribution of an asset is defined as the product of that asset's weight and its covariance with the portfolio return, normalized by portfolio volatility, so that individual contributions sum to total portfolio volatility:
+	
+	\begin{equation} \label{eq:rc}
+		\text{RC} (a) = \frac{ \sum_{i \in N} w_a w_i \operatorname{cov}(r_a, r_i)}{\sigma_p}. \\
+	\end{equation}
+	
+	\noindent Menchero and Davis (\cite{mencheroRiskContributionExposure2011}) show that risk contribution can be reformulated as
+	
+	\begin{equation} \label{eq:rc_menchero}
+		\text{RC} (a) = w_a \sigma_a \rho(r_a, r_p) \\
+	\end{equation}
+	
+	\noindent Note that RC is defined here in units of volatility: the sum of $\text{RC}(a)$ over all assets equals the portfolio volatility $\sigma_p$. Because $w_a \sigma_a \rho(r_a, r_p) = w_a \operatorname{cov}(r_a, r_p) / \sigma_p$, the Menchero-Davis form can equivalently be written as
+	
+	\begin{equation} \label{eq:rc_cov}
+		\text{RC}(a) = \frac{w_a \operatorname{cov}(r_a, r_p)}{\sigma_p}.
+	\end{equation}
+	
+	Let $r_{p\backslash \{a\}}$ denote the return of portfolio $p$ excluding asset $a$. Given that the weights sum to 1 and $r_p = w_a r_a + (1-w_a) r_{p\backslash \{a\}}$, we have:
+	
+	\begin{equation}\label{eq:return_loo}
+		r_{p\backslash \{a\}} = \frac{r_p - w_a r_a}{1 - w_a}.
+	\end{equation}
+	
+	We decompose the covariance of an asset to the portfolio into the sum of the covariance of that asset to all assets in the portfolio, and then rearrange terms:
+	
+	\begin{align*}
+		\operatorname{cov}(r_a, r_p) &= \sum_{i \in N} w_i \operatorname{cov}(r_a, r_i) \\
+		&= w_a \operatorname{cov}(r_a, r_a) + \sum_{i \in N \backslash \{a\}} w_i \operatorname{cov}(r_a, r_i) \\
+		&= w_a \sigma_a^2 + (1-w_a) \operatorname{cov}(r_a, r_{p \backslash \{a\}}) \numberthis \label{eq:port_cov}
+	\end{align*}
+	
+	\noindent Eq.~\eqref{eq:port_cov} separates  the covariance into the contribution from asset $a$ itself and its covariance with the rest of the portfolio.
+	
+	\noindent Substituting eq.~\eqref{eq:port_cov} into eq.~\eqref{eq:rc_cov}, gives
+	
+	\begin{equation} \label{eq:rc_loo}
+		\text{RC}(a) = \frac{w_a^2 \sigma^2_a + w_a (1-w_a) \operatorname{cov}(r_a, r_{p\backslash \{a\}})}{ \sigma_p}.
+	\end{equation}
+	
+	\noindent The first term in the numerator, $w_a^2 \sigma_a^2$, captures the contribution from asset $a$'s own variance, and the second term captures its covariance with the remainder of the portfolio. This leave-one-out ICD representation of RC contains the covariance term $\operatorname{cov}(r_a, r_{p\backslash \{a\}})$, the covariance of asset $a$ with the portfolio excluding itself. It separates RC into terms that do and do not involve correlation with the rest of the portfolio, which creates an interpretable connection to iVol as discussed in Section~\ref{sec:ivol_connection} and allows for the decomposition described in Section~\ref{sec:risk_decomp}.
+	
+	\section{Properties of the Leave-One-Out Representation} \label{sec:properties}
+	
+	The leave-one-out representation of RC has several theoretical properties that relate to its internal consistency, interpretability, and potential usefulness for portfolio decomposition. We begin with its most fundamental feature, strict additivity.
+	
+	\subsection{Strict Additivity}
+	
+	One limitation of iVol is that it is not strictly additive like RC. If iVol were strictly additive, then the sum of the iVols for all securities in the portfolio would equal the portfolio volatility. From eq.~\eqref{eq:ivol_def}, the sum decomposes as
+	\begin{equation} \label{eq:ivol_nonadditivity}
+		\sum_{a \in N} \text{iVol}(a) = |N|\,\sigma_p - \sum_{a \in N} \sigma_{p\backslash \{a\}}.
+	\end{equation}
+	Appendix~\ref{app:ivol_nonadditivity} establishes the general bound $\sum_{a \in N} \text{iVol}(a) \leq \sigma_p$, with strict inequality for any non-degenerate portfolio. The sum of iVols therefore systematically under-attributes total portfolio volatility, and matches $\sigma_p$ only in degenerate cases. This limitation reflects that removing an asset and renormalizing the remaining weights concentrates the surviving positions. That concentration keeps each leave-one-out volatility $\sigma_{p\backslash\{a\}}$ from falling far enough below $\sigma_p$ for the iVols to sum to $\sigma_p$.
+	
+	Unlike iVol, the leave-one-out ICD representation of RC is strictly additive, inheriting this property from RC itself. Applying eq.~\eqref{eq:port_cov} to each term in the sum gives
+	
+	\begin{align*}
+		\sum_{i\in N} \text{RC}(i)
+		&= \frac{\displaystyle\sum_{i\in N} w_i^2\sigma^2_i + w_i(1-w_i)\operatorname{cov}(r_i, r_{p\backslash\{i\}}) }{\sigma_p} \\\
+		&= \frac{\displaystyle\sum_{i\in N} w_i \operatorname{cov}(r_i, r_p)}{\sigma_p} \\\
+		&= \frac{\displaystyle\sum_{i\in N}\sum_{j\in N} w_i w_j \operatorname{cov}(r_i, r_j)}{\sigma_p} \\\
+		&= \frac{\sigma_p^2}{\sigma_p} \\\
+		&= \sigma_p.
+	\end{align*}
+	
+	\noindent The same argument holds for any subportfolio $p_{\text{sub}}$ with index set $N_{\text{sub}} \subseteq N$, so $\sigma_{p_{\text{sub}}} = \sum_{i \in N_{\text{sub}}} \text{RC}(i)$. This allows for a hierarchical decomposition of risk. The contribution of any subportfolio is the sum of the RC values of all assets within it, enabling consistent attribution across levels such as asset class, region, sector, and individual position.
+	
+	\subsection{Connection to iVol} \label{sec:ivol_connection}
+	The leave-one-out ICD representation of RC provides an interpretable link to iVol through the covariance term $\text{cov}(r_a, r_{p\backslash \{a\}}) = \sigma_a \sigma_{p\backslash \{a\}} \rho(r_a, r_{p\backslash \{a\}})$. In iVol, the quantity of interest is how the leave-one-out volatility $\sigma_{p\backslash \{a\}}$ changes when asset $a$ is removed. In the leave-one-out representation of RC, an analogous structure enters through the covariance of the asset with the portfolio excluding itself. The correlation $\rho(r_a, r_{p\backslash \{a\}})$ scales the correlation component of RC, mirroring how leave-one-out correlation enters iVol. Investors naturally assess risk by asking what would happen if a position were removed, which is precisely the structure this representation captures. Unlike iVol, however, it retains strict additivity, as shown in the preceding section.
+	
+	\subsection{Decomposition of Risk} \label{sec:risk_decomp}
+	
+	Using the leave-one-out ICD representation of RC, we can decompose the risk of an asset into two components: its inherent risk and its correlation risk. The ICD decomposition is:
+	
+	\begin{equation} \label{eq:rc_decomp}
+		\begin{aligned}
+			\text{RC}(a) &= \text{RC}_{\text{inh}} (a) + \text{RC}_{\text{corr}} (a) \\
+			\text{RC}_{\text{inh}} (a) &= \frac{ w_a^2 \sigma^2_a}{\sigma_p} \ge 0 \\
+			\text{RC}_{\text{corr}} (a) &= \frac{w_a (1-w_a) \sigma_a \sigma_{p\backslash \{a\}} \rho(r_a, r_{p\backslash \{a\}})}{\sigma_p}. \\
+		\end{aligned}
+	\end{equation}
+	
+	\noindent This decomposition makes explicit whether a position contributes risk because it is inherently volatile or because it interacts with the rest of the portfolio through correlation structure. Standard RC does not distinguish these two effects directly.
+	
+	For a well-diversified portfolio in which each individual weight $w_a$ is small relative to the total (e.g., $w_a = O(1/|N|)$), removing a single asset has a negligible effect on portfolio volatility, so $\sigma_{p\backslash \{a\}} \approx \sigma_p$. In this regime, the correlation component of RC simplifies to
+	
+	\begin{equation}
+		\text{RC}_{\text{corr}} (a) \approx w_a (1-w_a) \sigma_a \rho(r_a, r_{p\backslash \{a\}}).
+	\end{equation}
+	
+	\noindent The inherent risk is the risk associated with having that position on, without accounting for its relation to the rest of the portfolio. The correlation risk, however, does account for how the asset moves relative to the rest of the portfolio. The correlation risk is a function of the correlation of the asset to the rest of the portfolio, scaled by that asset's volatility. Regardless of whether the position is long or short, the inherent risk will always be positive. The correlation risk can be either positive or negative, and it is negative only when the correlation itself is negative.
+	
+	The decomposition has a direct implication for hedging. An asset reduces total portfolio risk only if its RC is negative, which requires that the magnitude of its negative correlation risk exceeds its inherent risk: $-\text{RC}_{\text{corr}} > \text{RC}_{\text{inh}}$. A position that is negatively correlated with the rest of the portfolio does not necessarily reduce risk if its inherent component is large enough. The diagnostic implications of this condition are discussed in Section~\ref{sec:diagnostic_insight}.
+	
+	Figure~\ref{fig:rc_decomp} is a flowchart of the hierarchical decomposition of RC from portfolio volatility to the inherent and correlation risk from each asset. In practice, there can be additional levels between asset class and asset such as region, strategy or substrategy.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{figures/rc_decomp.png}
+		\caption{Flowchart of the hierarchical decomposition of RC}
+		\label{fig:rc_decomp}
+	\end{figure}
+	
+	\subsection{Diagnostic Insight of the Decomposition} \label{sec:diagnostic_insight}
+	
+	The value of the leave-one-out decomposition is not that it redefines risk contribution, but that it provides additional diagnostic insight by separating position-level risk into two economically distinct sources within the standard RC framework: inherent risk and correlation risk. Under this decomposition, each position’s risk contribution equals the sum of an inherent component and a correlation component. The inherent component reflects the position’s own scaled variance and captures stand-alone volatility. The correlation component reflects covariance with the rest of the portfolio and captures how the position amplifies or offsets portfolio risk through interaction with other holdings.
+	
+	This distinction yields several economic and diagnostic insights that are not visible from standard RC alone. First, two positions may have similar total risk contribution while having very different underlying structures. One position may contribute risk primarily because it is intrinsically volatile, while another may do so because it is highly correlated with the rest of the portfolio. These represent different portfolio management problems: the first may call for reducing exposure, while the second may call for diversification or offsetting positions, since the issue lies in correlation structure rather than stand-alone volatility.
+	
+	Second, the decomposition clarifies the mechanics of hedging. A negatively correlated position is not necessarily an effective hedge if its inherent risk is sufficiently large. Under the decomposition, a position reduces total portfolio risk only when its negative correlation component more than offsets its inherent component. This provides a more precise explanation of why some positions that appear diversifying based on correlation alone do not materially reduce total portfolio risk. In that sense, the decomposition helps distinguish between apparent hedges and effective hedges.
+	
+	Third, the decomposition improves interpretation across time. Changes in total risk contribution over different market regimes can arise from changes in stand-alone volatility, changes in correlation structure, or both. By tracking inherent and correlation components separately, the framework allows the analyst to distinguish whether a rise in portfolio risk during a crisis is being driven primarily by an increase in the volatility of positions themselves or by a breakdown in diversification as correlations shift. This distinction may be important in stress testing and post-mortem analysis because the two cases imply different portfolio vulnerabilities.
+	
+	Fourth, the decomposition supports hierarchical risk reporting in a more informative way. Because the components sum to standard risk contribution, they can be aggregated across assets, sectors, strategies, or asset classes without losing consistency. This makes it possible not only to report how much risk a group contributes, but also whether that risk is primarily inherent or primarily correlation-driven. For institutional portfolios, this added granularity improves both internal risk diagnostics and communication with portfolio managers, risk committees, and investment boards.
+	
+	For these reasons, the contribution of the framework should be understood not as the creation of a new risk metric, but as the identification of an interpretable decomposition of existing risk contribution that yields diagnostic insight into portfolio structure, diversification, and hedging behavior.
+	
+	To clarify the relationship to prior work, Menchero and Davis's X-sigma-rho framework decomposes risk contribution multiplicatively into exposure, volatility, and correlation. The decomposition proposed here is complementary rather than competing. It shows that RC can also be expressed additively in a leave-one-out form that separates own-risk and interaction-risk effects. The multiplicative decomposition answers what a position's risk contribution is composed of in terms of its weight, its volatility, and its correlation with the portfolio. The additive decomposition answers a different question: how much of a position's risk contribution is attributable to its stand-alone presence, and how much is attributable to its interaction with the rest of the portfolio. Both perspectives may be useful, but they provide different diagnostic lenses.
+	
+	\subsection{Statistical Behavior}
+	
+	The statistical behavior of RC and its components is inherited from the covariance estimator used in the analysis. Because the ICD decomposition is intended as a diagnostic tool, the stability of these estimates is important for determining whether the decomposition produces reliable portfolio insights. Covariance estimators may include the sample covariance matrix, shrinkage estimators, robust estimators, and random matrix filtering methods. These estimators exhibit different levels of stability depending on the properties of the underlying data. For example, the sample covariance matrix is generally the least stable, particularly in high-dimensional settings with limited observations, whereas shrinkage estimators tend to produce more stable estimates. The impact of alternative covariance estimators is explored in the following section.
+	
+	To examine the stability of RC and its components, we simulate five synthetic assets with return vectors drawn from $\bm{r}_t \sim \mathcal{N}(\bm{0}, \bm{\Sigma})$ for $t \in [1, T]$. The covariance matrix $\bm{\Sigma}$ has diagonal values of 1 and off-diagonal values of 0.5. RC and its components are calculated with an expanding window starting at five days, so that the window length runs from $5$ up to $T$. Convergence is illustrated with an equal-weighted portfolio, which is equivalent to a risk parity portfolio because the volatility of each synthetic asset is the same. Figure~\ref{fig:rc_convergence} shows the simulated RC and component values across the expanding window. The estimators for $\text{RC}$, $\text{RC}_{\text{inh}}$, and $\text{RC}_{\text{corr}}$ all appear to converge after approximately 125 observations, which corresponds to roughly six months of daily data. This suggests that the decomposition can provide reasonably stable diagnostic signals over time horizons relevant for practical portfolio monitoring.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{figures/rc_convergence.png}
+		\caption{Convergence of RC with five synthetic assets}
+		\label{fig:rc_convergence}
+	\end{figure}
+	
+	\subsection{Time-varying Risk Analysis}
+	
+	While iVol and RC are generally calculated only on a single day, the leave-one-out representation supports time-varying risk analysis. There are two approaches, each providing distinct risk insights. Let the subscripts of the RC formulation denote to the time of the position and pricing respectively. $w$ denotes the lookback window used for calculation. The two are
+	
+	\begin{equation} \label{eq:time_varying_methods}
+		\begin{aligned}
+			\text{Method 1:} \quad & \text{RC}_{T,t}(a), & t \in [w, T], \; a \in A, \\
+			\text{Method 2:} \quad & \text{RC}_{t,t}(a), & t \in [w, T], \; a \in A.
+		\end{aligned}
+	\end{equation}
+	
+	\noindent Observe that in the first method, the position date is fixed at $T$, and in the second method, the position date varies with $t$.
+	
+	The first approach examines what the risk of the current portfolio would have been at past points in time. This allows a portfolio manager to assess whether current risk levels are unusually high or low relative to their historical distribution. This approach is particularly useful when comparing current risk to periods of market stress. Managers may also compute percentiles to provide a quantitative interpretation in addition to graphical analysis.
+	
+	The second approach examines the risk of the portfolio as it actually existed at each historical point in time using contemporaneous prices and weights. This allows a portfolio manager to review how risk evolved through time and to evaluate past portfolio decisions using the RC framework. This may be particularly useful for post-mortem analysis following drawdowns, where it can provide insight into whether risk management decisions could have been improved.
+	
+	Together, these two methods allow risk to be analyzed both from the standpoint of today’s portfolio and from the standpoint of the portfolio as it evolved through time.
+	
+	\section{An Application to Portfolios} \label{sec:empirical}
+	
+	To illustrate the diagnostic value of the inherent-correlation decomposition, we apply it to multiple portfolios.
+	
+	The empirical illustration uses three portfolios constructed from futures and FX instruments with price data from Bloomberg spanning 1990 through July 2025. The portfolios include (i) a long-short (LS) portfolio, (ii) an equal-weight (Eq) portfolio, and (iii) a risk-parity (RP) portfolio. The weights of the long-short portfolio are chosen to be representative of portfolios of hedge funds. Table \ref{tab:weight_by_asset} provides the positions weights used in the LS portfolio.
+	
+	\begin{table}[H]
+		\centering
+		\caption{Portfolio Positions}
+		\label{tab:weight_by_asset}
+		\pgfplotstableset{
+			col sep=comma,
+			string type,
+			columns/Asset Class/.style={
+				string type,
+				column type={|l|},
+				column name={Asset Class}
+			},
+			columns/Ticker/.style={
+				string type,
+				column type={l|},
+				column name={Ticker}
+			},
+			columns/LS Weight/.style={
+				dec sep align={r|},
+				column type/.add={}{|},
+				fixed,
+				precision=2,
+				column name={LS Weight}
+			},
+			columns/Eq Weight/.style={
+				dec sep align={r|},
+				column type/.add={}{|},
+				fixed,
+				precision=2,
+				column name={Eq Weight}
+			},
+			columns/RP Weight/.style={
+				dec sep align={r|},
+				column type/.add={}{|},
+				fixed,
+				precision=2,
+				column name={RP Weight}
+			},
+			every head row/.style={
+				before row=\hline, after row=\hline
+			},
+			every last row/.style={after row=\hline}
+		}
+		\pgfplotstabletypeset{tables/portfolio_weights.csv}
+	\end{table}
+	
+	\noindent The positions in this example are organized hierarchically by asset group. A larger portfolio could have more hierarchy levels such as region or strategy. All positions are $10 \times$ leveraged to be representative of a long-short portfolio. The risk parity portfolio is calculated using a six-month volatility window.
+	
+	All futures are rolled using the Bloomberg code N:05\_0\_R, which rolls 5 days before first notice with the ratio adjustment. For the calculation of the covariances, we use a six-month lookback with a 0.99 alpha decay.
+	
+	\subsection{Relative Portfolio Risk on a Single Day}
+	
+	RC can be calculated for a portfolio on a single day, which is primarily useful for managing current portfolio risk. Table \ref{tab:rc_by_asset} provides the RC and its decomposition into inherent (Inh) and correlation (Corr) components for each position across the three portfolios, calculated on August 1st, 2025.
+	
+	\begin{table}[H]
+		\centering
+		\caption{RC Decomposition by Asset. Values shown as percentages. Inh = Inherent RC, Corr = Correlation RC.}
+		\label{tab:rc_by_asset}
+		\footnotesize
+		\setlength{\tabcolsep}{3pt}
+		\pgfplotstableset{
+			col sep=comma,
+			string type,
+			columns/asset_class/.style={
+				string type,
+				column type={|l},
+				column name={Asset Class}
+			},
+			columns/ticker/.style={
+				string type,
+				column type={l|},
+				column name={Ticker}
+			},
+			columns/LS RC/.style={
+				column type={S[table-format=-1.2, round-mode=places, round-precision=2]},
+				column name={\multicolumn{1}{c}{RC}}
+			},
+			columns/LS Inh/.style={
+				column type={S[table-format=-1.2, round-mode=places, round-precision=2]},
+				column name={\multicolumn{1}{c}{Inh}}
+			},
+			columns/LS Corr/.style={
+				column type={S[table-format=-1.2, round-mode=places, round-precision=2]|},
+				column name={\multicolumn{1}{c|}{Corr}}
+			},
+			columns/Eq RC/.style={
+				column type={S[table-format=-1.2, round-mode=places, round-precision=2]},
+				column name={\multicolumn{1}{c}{RC}}
+			},
+			columns/Eq Inh/.style={
+				column type={S[table-format=-1.2, round-mode=places, round-precision=2]},
+				column name={\multicolumn{1}{c}{Inh}}
+			},
+			columns/Eq Corr/.style={
+				column type={S[table-format=-1.2, round-mode=places, round-precision=2]|},
+				column name={\multicolumn{1}{c|}{Corr}}
+			},
+			columns/RP RC/.style={
+				column type={S[table-format=-1.2, round-mode=places, round-precision=2]},
+				column name={\multicolumn{1}{c}{RC}}
+			},
+			columns/RP Inh/.style={
+				column type={S[table-format=-1.2, round-mode=places, round-precision=2]},
+				column name={\multicolumn{1}{c}{Inh}}
+			},
+			columns/RP Corr/.style={
+				column type={S[table-format=-1.2, round-mode=places, round-precision=2]|},
+				column name={\multicolumn{1}{c|}{Corr}}
+			},
+			every head row/.style={
+				before row={\hline & & \multicolumn{3}{c|}{Long-Short} & \multicolumn{3}{c|}{Equal Weight} & \multicolumn{3}{c|}{Risk Parity} \\ \hline},
+				after row=\hline
+			},
+			every last row/.style={after row=\hline}
+		}
+		\pgfplotstabletypeset{tables/last_rc_lag_adj_data.csv}
+	\end{table}
+	
+	\noindent Table \ref{tab:rc_by_asset_class} provides the RC and its decomposition rolled-up for each asset group. The decomposition reveals distinct risk structures across portfolios. For the long-short portfolio, the majority of the risk comes from commodities, with inherent risk contributing the most. Fixed income does not serve as an effective hedge: its correlation component does not offset its inherent component, so it increases total portfolio risk. For the equal-weighted portfolio, commodities dominate due to their high inherent volatility. In this portfolio, fixed income does serve as an effective hedge as the correlation risk more than offsets the inherent risk. For the risk parity portfolio, the RC is more evenly distributed across asset groups. For this portfolio, fixed income not only does not serve as a hedge, but in fact has positive correlation risk.
+	
+	\begin{table}[H]
+		\centering
+		\caption{RC Decomposition by Asset Class. Values shown as percentages. Inh = Inherent RC, Corr = Correlation RC.}
+		\label{tab:rc_by_asset_class}
+		\footnotesize
+		\pgfplotstableset{
+			col sep=comma,
+			string type,
+			columns/asset_class/.style={
+				string type,
+				column type={|l|},
+				column name={Asset Class}
+			},
+			columns/LS RC/.style={
+				column type={S[table-format=-1.2, round-mode=places, round-precision=2]},
+				column name={\multicolumn{1}{c}{RC}}
+			},
+			columns/LS Inh/.style={
+				column type={S[table-format=-1.2, round-mode=places, round-precision=2]},
+				column name={\multicolumn{1}{c}{Inh}}
+			},
+			columns/LS Corr/.style={
+				column type={S[table-format=-1.2, round-mode=places, round-precision=2]|},
+				column name={\multicolumn{1}{c|}{Corr}}
+			},
+			columns/Eq RC/.style={
+				column type={S[table-format=-1.2, round-mode=places, round-precision=2]},
+				column name={\multicolumn{1}{c}{RC}}
+			},
+			columns/Eq Inh/.style={
+				column type={S[table-format=-1.2, round-mode=places, round-precision=2]},
+				column name={\multicolumn{1}{c}{Inh}}
+			},
+			columns/Eq Corr/.style={
+				column type={S[table-format=-1.2, round-mode=places, round-precision=2]|},
+				column name={\multicolumn{1}{c|}{Corr}}
+			},
+			columns/RP RC/.style={
+				column type={S[table-format=-1.2, round-mode=places, round-precision=2]},
+				column name={\multicolumn{1}{c}{RC}}
+			},
+			columns/RP Inh/.style={
+				column type={S[table-format=-1.2, round-mode=places, round-precision=2]},
+				column name={\multicolumn{1}{c}{Inh}}
+			},
+			columns/RP Corr/.style={
+				column type={S[table-format=-1.2, round-mode=places, round-precision=2]|},
+				column name={\multicolumn{1}{c|}{Corr}}
+			},
+			every head row/.style={
+				before row={\hline & \multicolumn{3}{c|}{Long-Short} & \multicolumn{3}{c|}{Equal Weight} & \multicolumn{3}{c|}{Risk Parity} \\ \hline},
+				after row=\hline
+			},
+			every last row/.style={after row=\hline},
+			every last row/.append style={
+				before row=\hline
+			}
+		}
+		\pgfplotstabletypeset{tables/last_asset_class_rc_lag_adj_data.csv}
+	\end{table}
+	
+	To highlight the diagnostic value of the decomposition, we now focus on the long-short portfolio and compare RC to other risk metrics. Table \ref{tab:rc_comparison} shows RC, its two components, and other metrics for comparison. All metrics are shown as a percentage. The decomposition reveals whether each position's risk contribution is driven by stand-alone volatility or by correlation with the rest of the portfolio. The iVol takes on similar values to RC, but because it is not additive it is difficult to use for portfolio-level analysis. Max Drawdown (MDD) captures autocorrelative risk, which RC does not address, and is also not additive.
+	
+	\begin{table}[H]
+		\centering
+		\caption{LS Portfolio RC by Asset Class}
+		\label{tab:rc_comparison}
+		\pgfplotstableset{
+			col sep=comma,
+			string type,
+			columns={ticker, RC, Inh. RC, Corr. RC, iVol, MDD},
+			columns/ticker/.style={
+				string type,
+				column type={|l|},
+				column name={Ticker}
+			},
+			columns/RC/.style={
+				dec sep align={r|},
+				column type/.add={}{|},
+				fixed,
+				fixed zerofill,
+				precision=2,
+				column name={RC}
+			},
+			columns/Inh. RC/.style={
+				dec sep align={r|},
+				column type/.add={}{|},
+				fixed,
+				fixed zerofill,
+				precision=2,
+				column name={Inherent RC}
+			},
+			columns/Corr. RC/.style={
+				dec sep align={r|},
+				column type/.add={}{|},
+				fixed,
+				fixed zerofill,
+				precision=2,
+				column name={Correlation RC}
+			},
+			columns/iVol/.style={
+				dec sep align={r|},
+				column type/.add={}{|},
+				fixed,
+				fixed zerofill,
+				precision=2,
+				column name={iVol}
+			},
+			columns/MDD/.style={
+				dec sep align={r|},
+				column type/.add={}{|},
+				fixed,
+				fixed zerofill,
+				precision=2,
+				column name={MDD}
+			},
+			every head row/.style={
+				before row=\hline, after row=\hline
+			},
+			every last row/.style={after row=\hline}
+		}
+		\pgfplotstabletypeset{tables/last_rc_comparison.csv}
+	\end{table}
+	
+	Figure \ref{fig:rc_tornado} visualizes the RC decomposition for the long-short portfolio. The chart is sorted by total RC, which is the sum of the two components. When the correlation component is positive, it adds risk, shown by the bars stacking. When negative, it reduces risk, shown on the negative side of the y-axis. The decomposition reveals that natural gas (NG1 Comdty) contributes the greatest risk from both inherent and correlation sources. Most of the commodity risk is inherent, meaning it arises from the positions' own volatility rather than from correlation with the rest of the portfolio. The bond futures all carry negative RC, making them effective hedges. Importantly, the decomposition explains why: their negative correlation components more than offset their inherent risk, satisfying the condition $-\text{RC}_{\text{corr}} > \text{RC}_{\text{inh}}$ described in Section~\ref{sec:risk_decomp}. FX positions, despite having low total RC, still contribute positively to risk through both components.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{figures/rc_tornado.png}
+		\caption{RC of the long-short portfolio decomposed into correlation and inherent risk}
+		\label{fig:rc_tornado}
+	\end{figure}
+	
+	Overall, the decomposition provides a clearer understanding of whether portfolio risk arises from position-level volatility or from interaction effects across positions.
+	
+	\subsection{Time-Varying Relative Portfolio Risk}
+	Viewing the risk on a single day captures the market environment at that point in time. Using Method 1 from eq.~\ref{eq:time_varying_methods}, we can view RC during different historical market environments by calculating RC with a rolling window. This is useful for comparing current risk levels to those observed during stressed market periods. We will continue to use a six-month lookback when calculating RC over time. Figure~\ref{fig:ls_rc_history} provides the long-short portfolio RC over time for each of the individual positions.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{figures/ls_rc_history.png}
+		\caption{RC over time for all positions}
+		\label{fig:ls_rc_history}
+	\end{figure}
+	
+	It is often more insightful to look at RC rolled-up by asset group. Figure~\ref{fig:ls_rc_history_asset_group} provides the long-short portfolio RC for each of the asset groups. The RC values for each asset group sum to the portfolio volatility. In the long history, the equity and fixed income asset classes generally account for the majority of the risk.
+	
+	The decomposition reveals that different crises affect the two components in distinct ways. The equities asset class shows a spike in inherent risk in 2007 leading up to the Global Financial Crisis (GFC), indicating that the increase in portfolio risk was driven primarily by stand-alone equity volatility. Both equities and commodities show a similar inherent risk spike during the Covid crash in 2020. During the 2012 European Sovereign Debt Crisis, the pattern is different. Inherent risk for fixed income rises while correlation risk falls. These effects largely offset each other, so total RC does not spike. Without the decomposition, an analyst examining total RC alone would not understand the offsetting movements that explain the stability. In 2022, the fixed income asset class shows a spike in inherent risk that is offset by a reduction in correlation risk, consistent with the Federal Reserve tightening. This pattern suggests that fixed income became more volatile in isolation but increasingly served as a portfolio hedge. Throughout the full time period, fixed income tends to carry higher inherent risk due to its position sizing, but this is partially offset by its negative correlation with the rest of the portfolio. Although the portfolio is long-short, it is not risk-neutral, so it remains subject to directional risk during market crashes.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{figures/ls_rc_history_asset_group.png}
+		\caption{RC over time for the long-short portfolio aggregated by asset group. The total RC equals portfolio volatility.}
+		\label{fig:ls_rc_history_asset_group}
+	\end{figure}
+	
+	Figure~\ref{fig:eq_rc_history_asset_group} shows the equal-weighted portfolio RC over time aggregated for each of the asset groups. The majority of the risk comes from commodities and equities, as these are inherently volatile. Because the equal-weighted portfolio is long-only, large spikes are visible during crises such as the GFC and the Covid crash. The decomposition again distinguishes the source of each spike. In 2007, the equities asset class shows a spike driven primarily by inherent risk. During the GFC in 2008, however, equities and commodities show a spike in correlation risk, which may reflect heavy liquidation of assets to cover margin calls. In the first case, stand-alone volatility rose. In the second, diversification broke down as correlations increased. During the Covid crash, equities and commodities show spikes in both components, indicating that stand-alone volatility and correlation structure deteriorated simultaneously.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{figures/eq_rc_history_asset_group.png}
+		\caption{RC over time for the equal-weighted portfolio aggregated by asset group. The total RC equals portfolio volatility.}
+		\label{fig:eq_rc_history_asset_group}
+	\end{figure}
+	
+	We can now observe the risk parity portfolio risk in Figure~\ref{fig:rp_rc_history_asset_group}. Unlike the equal-weighted portfolio, the asset classes in the risk parity portfolio each more evenly contribute to the total risk. This is because the risk parity weights allocate less weight to asset classes that are more volatile like commodities and equities. As a long-only portfolio, spikes in risk during crises are expected. The decomposition again reveals the source of each movement. The equities spike leading up to the GFC is more pronounced than in the equal-weighted case, since commodities make up a smaller share of risk under risk parity. FX contributes more during the GFC and the Covid crash, reflecting its larger weight. The downward spike in fixed income during the 2012 European Sovereign Debt Crisis is also more visible, given that fixed income carries a larger share of total risk in this portfolio. In that episode, the decomposition shows that inherent risk rose while correlation risk fell, a pattern that would be invisible from total RC.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=1\textwidth]{figures/rp_rc_history_asset_group.png}
+		\caption{RC over time for the risk parity portfolio aggregated by asset group. The total RC equals portfolio volatility.}
+		\label{fig:rp_rc_history_asset_group}
+	\end{figure}
+	
+	Across the three portfolios, the decomposition helps identify whether changes in portfolio risk are driven by volatility shocks, correlation shocks, or both.
+	
+	\section{Conclusion} \label{sec:conclusion}
+	
+	This paper developed a decomposition of standard Risk Contribution (RC) into two economically interpretable components: inherent risk and correlation risk. The decomposition arises from expressing RC in a leave-one-out representation, as derived in Section~\ref{sec:rc_loo}. Because it is a decomposition of RC, it is strictly additive. We refer to this as the Inherent and Correlation Decomposition (ICD).
+	
+	The decomposition separates each position's risk contribution into a component attributable to its own volatility and a component attributable to its interaction with the rest of the portfolio. It distinguishes whether risk arises from stand-alone volatility or from correlation structure. It clarifies when a negatively correlated position functions as an effective hedge and when it does not. It reveals whether changes in risk during stress periods are driven by one source or both. These insights may be useful for position-level analysis, hierarchical risk reporting, and post-mortem attribution during drawdowns.
+	
+	The decomposition can be implemented with standard covariance estimates and requires no specialized inputs. Robust extensions, including shrinkage, weighted decay, and random matrix approaches, may help maintain stability under noisy or high-dimensional conditions common in institutional portfolios. Two methods of temporal analysis are also presented. The first examines how current positions would have contributed to risk historically. The second tracks how risk evolved as positions changed over time.
+	
+	Future research could extend the framework to dynamic risk allocation, multi-period settings, and machine-learning-based covariance estimation. By providing an interpretable decomposition within the standard RC framework, the approach helps bridge academic risk modeling and the diagnostic needs of portfolio management. The ICD framework shows that standard risk contribution contains structural information that can be extracted to improve portfolio risk diagnostics.
+	
+	\pagebreak
+	
+	\printbibliography
+	
+	\pagebreak
+	
+	\begin{appendices}
+		
+		\section{iVol Non-additivity} \label{app:ivol_nonadditivity}
+		This appendix derives that the sum of the iVols is always less than or equal to the portfolio volatility, which implies that iVol is not strictly additive. We prove the claim
+		\begin{align*}
+			\sigma_p &\ge \sum_{a\in N}{\text{iVol}(a) } \\
+		\end{align*}
+		
+		\noindent directly. From the definition of iVol in eq.~\eqref{eq:ivol_def},
+		
+		\begin{align*}
+			\sum_{a\in N} \text{iVol}(a) &= \sum_{a\in N}\left(\sigma_p - \sigma_{p\backslash\{a\}}\right) \\
+			&= |N|\, \sigma_p - \sum_{a\in N} \sigma_{p\backslash\{a\}}. \\
+		\end{align*}
+		
+		\noindent It therefore suffices to show $\sum_{a\in N} \sigma_{p\backslash\{a\}} \ge (|N|-1)\, \sigma_p$, which we now establish.
+		
+		\noindent From the leave-one-out return identity in eq.~\eqref{eq:return_loo}, $r_p - w_a r_a = (1-w_a)\, r_{p\backslash\{a\}}$, and taking variances of both sides:
+		
+		\begin{align*}
+			\text{Var}(r_p - w_a r_a) &= (1-w_a)^2 \sigma_{p\backslash\{a\}}^2. \\
+		\end{align*}
+		
+		\noindent Summing the return identity over $a$, and using $\sum_{a\in N} w_a r_a = r_p$ by definition,
+		
+		\begin{align*}
+			\sum_{a\in N}\left(r_p - w_a r_a\right) &= |N|\, r_p - r_p = (|N|-1)\, r_p. \\
+		\end{align*}
+		
+		\noindent The triangle inequality for standard deviations, $\sqrt{\text{Var}(X+Y)} \le \sqrt{\text{Var}(X)} + \sqrt{\text{Var}(Y)}$, which holds because the covariance matrix of returns is positive semi-definite, gives
+		
+		\begin{align*}
+			(|N|-1)\, \sigma_p = \sqrt{\text{Var}\!\left(\sum_{a\in N}\left(r_p - w_a r_a\right)\right)} &\le \sum_{a\in N} \sqrt{\text{Var}(r_p - w_a r_a)} \\
+			&\le \sum_{a\in N} (1-w_a)\, \sigma_{p\backslash\{a\}} \\
+			&\le \sum_{a\in N} \sigma_{p\backslash\{a\}}, \\
+		\end{align*}
+		
+		\noindent where the final step uses $1 - w_a \le 1$. Substituting this bound back into the decomposition of $\sum_{a\in N} \text{iVol}(a)$,
+		
+		\begin{align*}
+			\sum_{a\in N} \text{iVol}(a) &= |N|\, \sigma_p - \sum_{a\in N} \sigma_{p\backslash\{a\}} \\
+			&\le |N|\, \sigma_p - (|N|-1)\, \sigma_p \\
+			&\le \sigma_p, \\
+		\end{align*}
+		
+		\noindent which proves the claim. The triangle inequality is strict for any non-degenerate portfolio, and the step $1 - w_a \le 1$ is strict whenever any $w_a > 0$. Because the relationship is generally a strict inequality, iVol is not strictly additive.
+		
+	\end{appendices}
+	
+\end{document}

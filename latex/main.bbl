@@ -1,0 +1,586 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global}
+    \entry{chopraEffectErrorsMeans1993}{article}{}
+      \name{author}{2}{}{%
+        {{hash=902ba0dacb23d10cfef2698f2a806fd8}{%
+           family={Chopra},
+           familyi={C\bibinitperiod},
+           given={Vijay\bibnamedelima Kumar.},
+           giveni={V\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=a7822381df5385215de35ca5a3c4cc12}{%
+           family={Ziemba},
+           familyi={Z\bibinitperiod},
+           given={William\bibnamedelima T.},
+           giveni={W\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+      }
+      \strng{namehash}{fcbc62a28f4861ac0e7c5d663711d5a1}
+      \strng{fullhash}{fcbc62a28f4861ac0e7c5d663711d5a1}
+      \strng{bibnamehash}{fcbc62a28f4861ac0e7c5d663711d5a1}
+      \strng{authorbibnamehash}{fcbc62a28f4861ac0e7c5d663711d5a1}
+      \strng{authornamehash}{fcbc62a28f4861ac0e7c5d663711d5a1}
+      \strng{authorfullhash}{fcbc62a28f4861ac0e7c5d663711d5a1}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{31}
+      \field{issn}{0095-4918, 2168-8656}
+      \field{journaltitle}{The Journal of Portfolio Management}
+      \field{langid}{english}
+      \field{month}{1}
+      \field{number}{2}
+      \field{shortjournal}{JPM}
+      \field{title}{The {{Effect}} of {{Errors}} in {{Means}}, {{Variances}}, and {{Covariances}} on {{Optimal Portfolio Choice}}}
+      \field{urlday}{12}
+      \field{urlmonth}{7}
+      \field{urlyear}{2024}
+      \field{volume}{19}
+      \field{year}{1993}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{6\bibrangedash 11}
+      \range{pages}{6}
+      \verb{doi}
+      \verb 10.3905/jpm.1993.409440
+      \endverb
+      \verb{urlraw}
+      \verb http://pm-research.com/lookup/doi/10.3905/jpm.1993.409440
+      \endverb
+      \verb{url}
+      \verb http://pm-research.com/lookup/doi/10.3905/jpm.1993.409440
+      \endverb
+    \endentry
+    \entry{dowdValueRiskNew1998a}{book}{}
+      \name{author}{1}{}{%
+        {{hash=6812490396e5339d87a39fb6c6eb45d9}{%
+           family={Dowd},
+           familyi={D\bibinitperiod},
+           given={Kevin},
+           giveni={K\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Wiley}%
+      }
+      \strng{namehash}{6812490396e5339d87a39fb6c6eb45d9}
+      \strng{fullhash}{6812490396e5339d87a39fb6c6eb45d9}
+      \strng{bibnamehash}{6812490396e5339d87a39fb6c6eb45d9}
+      \strng{authorbibnamehash}{6812490396e5339d87a39fb6c6eb45d9}
+      \strng{authornamehash}{6812490396e5339d87a39fb6c6eb45d9}
+      \strng{authorfullhash}{6812490396e5339d87a39fb6c6eb45d9}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{Finance/Investment Beyond Value at Risk The New Science of Risk Management A Comprehensive Guide to Value at Risk and Risk Management Risk management and measurement are now, without doubt, the hottest topics in the finance world. Today, quantifying risk management is not only a management tool - but is also used by regulators for banks and finance houses. Beyond Value at Risk provides a comprehensive guide to recent developments and existing approaches to VaR and risk management, going beyond traditional approaches to the subject and offering a new, far-reaching perspective on investment, hedging and portfolio decision-making. The key to this distinctive approach is a new decision rule - the 'Generalised Sharpe Rule', and its practical applications. Beyond Value at Risk provides the answers to key questions, including: * How to implement VaR and related systems in the real world * How to make vital investment decisions and estimate their effect * How to make hedging decisions * How to manage a portfolio It offers financial professionals, academics and students comprehensive coverage of VaR both in theory and practice.}
+      \field{day}{5}
+      \field{eprinttype}{googlebooks}
+      \field{isbn}{978-0-471-97621-9}
+      \field{langid}{english}
+      \field{month}{5}
+      \field{pagetotal}{292}
+      \field{shorttitle}{Beyond {{Value}} at {{Risk}}}
+      \field{title}{Beyond {{Value}} at {{Risk}}: {{The New Science}} of {{Risk Management}}}
+      \field{year}{1998}
+      \field{dateera}{ce}
+      \verb{eprint}
+      \verb HrvHAAAAIAAJ
+      \endverb
+      \keyw{Business & Economics / Accounting / General,Business & Economics / Corporate Finance / General,Business & Economics / Decision-Making & Problem Solving,Business & Economics / Finance / General,Business & Economics / General,Business & Economics / Investments & Securities / Futures,Business & Economics / Investments & Securities / General,Business & Economics / Management,Business & Economics / Total Quality Management}
+    \endentry
+    \entry{engleTheoreticalEmpiricalProperties2001a}{online}{}
+      \name{author}{2}{}{%
+        {{hash=d491df6781389ebb4ef255c1ec0ca7ed}{%
+           family={Engle},
+           familyi={E\bibinitperiod},
+           given={Robert\bibnamedelima F.},
+           giveni={R\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+        {{hash=22fcbc93c38819e962968aad3e3cba7f}{%
+           family={Sheppard},
+           familyi={S\bibinitperiod},
+           given={Kevin},
+           giveni={K\bibinitperiod}}}%
+      }
+      \strng{namehash}{4d30734bf07625069669caaac07c4fcf}
+      \strng{fullhash}{4d30734bf07625069669caaac07c4fcf}
+      \strng{bibnamehash}{4d30734bf07625069669caaac07c4fcf}
+      \strng{authorbibnamehash}{4d30734bf07625069669caaac07c4fcf}
+      \strng{authornamehash}{4d30734bf07625069669caaac07c4fcf}
+      \strng{authorfullhash}{4d30734bf07625069669caaac07c4fcf}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{In this paper, we develop the theoretical and empirical properties of a new class of multi-variate GARCH models capable of estimating large time-varying covariance matrices, Dynamic Conditional Correlation Multivariate GARCH. We show that the problem of multivariate conditional variance estimation can be simplified by estimating univariate GARCH models for each asset, and then, using transformed residuals resulting from the first stage, estimating a conditional correlation estimator. The standard errors for the first stage parameters remain consistent, and only the standard errors for the correlation parameters need be modified. We use the model to estimate the conditional covariance of up to 100 assets using S\&P 500 Sector Indices and Dow Jones Industrial Average stocks, and conduct specification tests of the estimator using an industry standard benchmark for volatility models. This new estimator demonstrates very strong performance especially considering ease of implementation of the estimator.}
+      \field{eprinttype}{National Bureau of Economic Research}
+      \field{month}{10}
+      \field{number}{8554}
+      \field{pubstate}{prepublished}
+      \field{series}{Working {{Paper Series}}}
+      \field{title}{Theoretical and {{Empirical}} Properties of {{Dynamic Conditional Correlation Multivariate GARCH}}}
+      \field{type}{Working Paper}
+      \field{urlday}{3}
+      \field{urlmonth}{3}
+      \field{urlyear}{2023}
+      \field{year}{2001}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{doi}
+      \verb 10.3386/w8554
+      \endverb
+      \verb{eprint}
+      \verb 8554
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/J94NKQV2/Engle and Sheppard - 2001 - Theoretical and Empirical properties of Dynamic Co.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://www.nber.org/papers/w8554
+      \endverb
+      \verb{url}
+      \verb https://www.nber.org/papers/w8554
+      \endverb
+    \endentry
+    \entry{grinoldActivePortfolioManagement1999}{book}{}
+      \name{author}{2}{}{%
+        {{hash=633b5bb69f86f67e60331eb74c648aaa}{%
+           family={Grinold},
+           familyi={G\bibinitperiod},
+           given={Richard\bibnamedelima C.},
+           giveni={R\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=7e084915115e45d2a85ef73ab568081a}{%
+           family={Kahn},
+           familyi={K\bibinitperiod},
+           given={Ronald\bibnamedelima N.},
+           giveni={R\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {McGraw Hill Professional}%
+      }
+      \strng{namehash}{2d6b80cb00ab15fea7de0d9777c4ec40}
+      \strng{fullhash}{2d6b80cb00ab15fea7de0d9777c4ec40}
+      \strng{bibnamehash}{2d6b80cb00ab15fea7de0d9777c4ec40}
+      \strng{authorbibnamehash}{2d6b80cb00ab15fea7de0d9777c4ec40}
+      \strng{authornamehash}{2d6b80cb00ab15fea7de0d9777c4ec40}
+      \strng{authorfullhash}{2d6b80cb00ab15fea7de0d9777c4ec40}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{"This new edition of Active Portfolio Management continues the standard of excellence established in the first edition, with new and clear insights to help investment professionals." -William E. Jacques, Partner and Chief Investment Officer, Martingale Asset Management. "Active Portfolio Management offers investors an opportunity to better understand the balance between manager skill and portfolio risk. Both fundamental and quantitative investment managers will benefit from studying this updated edition by Grinold and Kahn." -Scott Stewart, Portfolio Manager, Fidelity Select Equity ® Discipline Co-Manager, Fidelity Freedom ® Funds. "This Second edition will not remain on the shelf, but will be continually referenced by both novice and expert. There is a substantial expansion in both depth and breadth on the original. It clearly and concisely explains all aspects of the foundations and the latest thinking in active portfolio management." -Eric N. Remole, Managing Director, Head of Global Structured Equity, Credit Suisse Asset Management. Mathematically rigorous and meticulously organized, Active Portfolio Management broke new ground when it first became available to investment managers in 1994. By outlining an innovative process to uncover raw signals of asset returns, develop them into refined forecasts, then use those forecasts to construct portfolios of exceptional return and minimal risk, i.e., portfolios that consistently beat the market, this hallmark book helped thousands of investment managers. Active Portfolio Management, Second Edition, now sets the bar even higher. Like its predecessor, this volume details how to apply economics, econometrics, and operations research to solving practical investment problems, and uncovering superior profit opportunities. It outlines an active management framework that begins with a benchmark portfolio, then defines exceptional returns as they relate to that benchmark. Beyond the comprehensive treatment of the active management process covered previously, this new edition expands to cover asset allocation, long/short investing, information horizons, and other topics relevant today. It revisits a number of discussions from the first edition, shedding new light on some of today's most pressing issues, including risk, dispersion, market impact, and performance analysis, while providing empirical evidence where appropriate. The result is an updated, comprehensive set of strategic concepts and rules of thumb for guiding the process of-and increasing the profits from-active investment management.}
+      \field{day}{16}
+      \field{eprinttype}{googlebooks}
+      \field{isbn}{978-0-07-137695-2}
+      \field{langid}{english}
+      \field{month}{11}
+      \field{pagetotal}{621}
+      \field{title}{Active {{Portfolio Management}} ({{PB}})}
+      \field{year}{1999}
+      \field{dateera}{ce}
+      \verb{eprint}
+      \verb aSDkFQtysy8C
+      \endverb
+      \keyw{Business & Economics / Personal Finance / General,Business & Economics / Personal Finance / Investing}
+    \endentry
+    \entry{ledoitImprovedEstimationCovariance2003b}{article}{}
+      \name{author}{2}{}{%
+        {{hash=e98821837b14867718e6d02fdd00754b}{%
+           family={Ledoit},
+           familyi={L\bibinitperiod},
+           given={Olivier},
+           giveni={O\bibinitperiod}}}%
+        {{hash=aba96a4246f521dcd0f7b0b6c402b9fc}{%
+           family={Wolf},
+           familyi={W\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{ce321f123471e4f23ec245fdfceee685}
+      \strng{fullhash}{ce321f123471e4f23ec245fdfceee685}
+      \strng{bibnamehash}{ce321f123471e4f23ec245fdfceee685}
+      \strng{authorbibnamehash}{ce321f123471e4f23ec245fdfceee685}
+      \strng{authornamehash}{ce321f123471e4f23ec245fdfceee685}
+      \strng{authorfullhash}{ce321f123471e4f23ec245fdfceee685}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{This paper proposes to estimate the covariance matrix of stock returns by an optimally weighted average of two existing estimators: the sample covariance matrix and single-index covariance matrix. This method is generally known as shrinkage, and it is standard in decision theory and in empirical Bayesian statistics. Our shrinkage estimator can be seen as a way to account for extra-market covariance without having to specify an arbitrary multifactor structure. For NYSE and AMEX stock returns from 1972 to 1995, it can be used to select portfolios with significantly lower out-of-sample variance than a set of existing estimators, including multifactor models.}
+      \field{day}{1}
+      \field{issn}{0927-5398}
+      \field{journaltitle}{Journal of Empirical Finance}
+      \field{langid}{english}
+      \field{month}{12}
+      \field{number}{5}
+      \field{shortjournal}{Journal of Empirical Finance}
+      \field{title}{Improved Estimation of the Covariance Matrix of Stock Returns with an Application to Portfolio Selection}
+      \field{urlday}{3}
+      \field{urlmonth}{3}
+      \field{urlyear}{2023}
+      \field{volume}{10}
+      \field{year}{2003}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{603\bibrangedash 621}
+      \range{pages}{19}
+      \verb{doi}
+      \verb 10.1016/S0927-5398(03)00007-0
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/2GTCJAVT/Ledoit and Wolf - 2003 - Improved estimation of the covariance matrix of st.pdf;/Users/nolanalexander/Zotero/storage/EW33TXW8/S0927539803000070.html
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S0927539803000070
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S0927539803000070
+      \endverb
+      \keyw{Covariance matrix estimation,Factor models,Portfolio selection,Shrinkage method}
+    \endentry
+    \entry{RiskMetricsTechnicalDocument1996}{article}{}
+      \name{author}{1}{}{%
+        {{hash=bd7cc0fd7ff01f4f9010c4329e61187f}{%
+           family={Longerstaey},
+           familyi={L\bibinitperiod},
+           given={Jacques},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{bd7cc0fd7ff01f4f9010c4329e61187f}
+      \strng{fullhash}{bd7cc0fd7ff01f4f9010c4329e61187f}
+      \strng{bibnamehash}{bd7cc0fd7ff01f4f9010c4329e61187f}
+      \strng{authorbibnamehash}{bd7cc0fd7ff01f4f9010c4329e61187f}
+      \strng{authornamehash}{bd7cc0fd7ff01f4f9010c4329e61187f}
+      \strng{authorfullhash}{bd7cc0fd7ff01f4f9010c4329e61187f}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{17}
+      \field{langid}{english}
+      \field{month}{12}
+      \field{title}{{{RiskMetrics Technical Document}} - {{Fourth Edition}} 1996, {{December}}}
+      \field{year}{1996}
+      \field{dateera}{ce}
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/JSSM8MUB/RiskMetrics Technical Document - Fourth Edition 19.pdf
+      \endverb
+    \endentry
+    \entry{markowitzPortfolioSelection1952a}{article}{}
+      \name{author}{1}{}{%
+        {{hash=bdfa1c8585b5a4ae901315043a00f2f2}{%
+           family={Markowitz},
+           familyi={M\bibinitperiod},
+           given={Harry},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{bdfa1c8585b5a4ae901315043a00f2f2}
+      \strng{fullhash}{bdfa1c8585b5a4ae901315043a00f2f2}
+      \strng{bibnamehash}{bdfa1c8585b5a4ae901315043a00f2f2}
+      \strng{authorbibnamehash}{bdfa1c8585b5a4ae901315043a00f2f2}
+      \strng{authornamehash}{bdfa1c8585b5a4ae901315043a00f2f2}
+      \strng{authorfullhash}{bdfa1c8585b5a4ae901315043a00f2f2}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{1540-6261}
+      \field{journaltitle}{The Journal of Finance}
+      \field{langid}{english}
+      \field{number}{1}
+      \field{title}{Portfolio {{Selection}}}
+      \field{urlday}{3}
+      \field{urlmonth}{3}
+      \field{urlyear}{2023}
+      \field{volume}{7}
+      \field{year}{1952}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{77\bibrangedash 91}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.1111/j.1540-6261.1952.tb01525.x
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/ZA3J4RG2/j.1540-6261.1952.tb01525.html
+      \endverb
+      \verb{urlraw}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1952.tb01525.x
+      \endverb
+      \verb{url}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1952.tb01525.x
+      \endverb
+    \endentry
+    \entry{mencheroRiskContributionExposure2011}{article}{}
+      \name{author}{2}{}{%
+        {{hash=2ed3e3a5b085a06796bcf8750c333c50}{%
+           family={Menchero},
+           familyi={M\bibinitperiod},
+           given={Jose},
+           giveni={J\bibinitperiod}}}%
+        {{hash=77143b5ddefda26c3d579d564b32c179}{%
+           family={Davis},
+           familyi={D\bibinitperiod},
+           given={Ben},
+           giveni={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{dbd3ba65fe3cc61accf3cab99de755ac}
+      \strng{fullhash}{dbd3ba65fe3cc61accf3cab99de755ac}
+      \strng{bibnamehash}{dbd3ba65fe3cc61accf3cab99de755ac}
+      \strng{authorbibnamehash}{dbd3ba65fe3cc61accf3cab99de755ac}
+      \strng{authornamehash}{dbd3ba65fe3cc61accf3cab99de755ac}
+      \strng{authorfullhash}{dbd3ba65fe3cc61accf3cab99de755ac}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{day}{31}
+      \field{issn}{0095-4918, 2168-8656}
+      \field{journaltitle}{The Journal of Portfolio Management}
+      \field{langid}{english}
+      \field{month}{1}
+      \field{number}{2}
+      \field{shortjournal}{JPM}
+      \field{shorttitle}{Risk {{Contribution Is Exposure Times Volatility Times Correlation}}}
+      \field{title}{Risk {{Contribution Is Exposure Times Volatility Times Correlation}}: {{{\mkbibemph{Decomposing Risk Using}}}}{\mkbibemph{ the}} {{X-Sigma-Rho}} {{{\mkbibemph{Formula}}}}}
+      \field{urlday}{18}
+      \field{urlmonth}{7}
+      \field{urlyear}{2024}
+      \field{volume}{37}
+      \field{year}{2011}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{97\bibrangedash 106}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.3905/jpm.2011.37.2.097
+      \endverb
+      \verb{urlraw}
+      \verb http://pm-research.com/lookup/doi/10.3905/jpm.2011.37.2.097
+      \endverb
+      \verb{url}
+      \verb http://pm-research.com/lookup/doi/10.3905/jpm.2011.37.2.097
+      \endverb
+    \endentry
+    \entry{mignaccaIncrementalVolatilityRelated2023}{article}{}
+      \name{author}{2}{}{%
+        {{hash=634e95973773a2c8e0a00a0fd285cdb4}{%
+           family={Mignacca},
+           familyi={M\bibinitperiod},
+           given={Domenico},
+           giveni={D\bibinitperiod}}}%
+        {{hash=4319ce6766dcd2749b84ea427b130c01}{%
+           family={Fusai},
+           familyi={F\bibinitperiod},
+           given={Gianluca},
+           giveni={G\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Portfolio Management Research}%
+      }
+      \strng{namehash}{bdc83b4755e05478ab949717aaf424e8}
+      \strng{fullhash}{bdc83b4755e05478ab949717aaf424e8}
+      \strng{bibnamehash}{bdc83b4755e05478ab949717aaf424e8}
+      \strng{authorbibnamehash}{bdc83b4755e05478ab949717aaf424e8}
+      \strng{authornamehash}{bdc83b4755e05478ab949717aaf424e8}
+      \strng{authorfullhash}{bdc83b4755e05478ab949717aaf424e8}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{{$<$}p{$>$}In this article, the authors prove a simple formula to compute incremental volatility, that is, the change in the portfolio volatility due to the removal of one asset from the portfolio. The common practice adopted in the literature and in the industry is to avoid the full recalculation of the portfolio volatility and to use a first-order approximation based on the gradient of the portfolio volatility. Here, the authors introduce a new exact formula that does not require recomputing the volatility of the new portfolio but exploits quantities computed previously. Using the new formula, they can easily compute the effect on the portfolio volatility of any arbitrary change in the weight of one asset as well as determine the optimal trade, that is, the weight change that allows the maximum reduction in the portfolio volatility. A simulation exercise and an empirical analysis illustrate the clear advantage—in terms of accuracy, saving in computational time, and calculation of portfolio analytics—with respect to the full reevaluation and the commonly used linear approximation. Due to their striking simplicity, the new formulas provide important portfolio analytics of immediate use in the asset management industry.{$<$}/p{$>$}}
+      \field{day}{3}
+      \field{issn}{0095-4918, 2168-8656}
+      \field{journaltitle}{The Journal of Portfolio Management}
+      \field{langid}{english}
+      \field{month}{4}
+      \field{number}{5}
+      \field{title}{Incremental {{Volatility}} and {{Related Portfolio Analytics}}}
+      \field{urlday}{5}
+      \field{urlmonth}{3}
+      \field{urlyear}{2026}
+      \field{volume}{49}
+      \field{year}{2023}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{131\bibrangedash 147}
+      \range{pages}{17}
+      \verb{doi}
+      \verb 10.3905/jpm.2023.1.476
+      \endverb
+      \verb{urlraw}
+      \verb https://www.pm-research.com/content/iijpormgmt/49/5/131
+      \endverb
+      \verb{url}
+      \verb https://www.pm-research.com/content/iijpormgmt/49/5/131
+      \endverb
+    \endentry
+    \entry{pafkaEstimatedCorrelationMatrices2004a}{article}{}
+      \name{author}{2}{}{%
+        {{hash=0cfc0471be18d63ce5ca7e128c28a67c}{%
+           family={Pafka},
+           familyi={P\bibinitperiod},
+           given={Szilard},
+           giveni={S\bibinitperiod}}}%
+        {{hash=118842a538b810289f33b117b63c8fa1}{%
+           family={Kondor},
+           familyi={K\bibinitperiod},
+           given={Imre},
+           giveni={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{68e3ee1324827da19a6a2c2788a9f072}
+      \strng{fullhash}{68e3ee1324827da19a6a2c2788a9f072}
+      \strng{bibnamehash}{68e3ee1324827da19a6a2c2788a9f072}
+      \strng{authorbibnamehash}{68e3ee1324827da19a6a2c2788a9f072}
+      \strng{authornamehash}{68e3ee1324827da19a6a2c2788a9f072}
+      \strng{authorfullhash}{68e3ee1324827da19a6a2c2788a9f072}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Financial correlations play a central role in financial theory and also in many practical applications. From theoretical point of view, the key interest is in a proper description of the structure and dynamics of correlations. From practical point of view, the emphasis is on the ability of the developed models to provide the adequate input for the numerous portfolio and risk management procedures used in the financial industry. This is crucial, since it has been long argued that correlation matrices determined from financial series contain a relatively large amount of noise and, in addition, most of the portfolio and risk management techniques used in practice can be quite sensitive to the inputs. In this paper we introduce a model (simulation)-based approach which can be used for a systematic investigation of the effect of the different sources of noise in financial correlations in the portfolio and risk management context. To illustrate the usefulness of this framework, we develop several toy models for the structure of correlations and, by considering the finiteness of the time series as the only source of noise, we compare the performance of several correlation matrix estimators introduced in the academic literature and which have since gained also a wide practical use. Based on this experience, we believe that our simulation-based approach can also be useful for the systematic investigation of several other problems of much interest in finance.}
+      \field{eprinttype}{arXiv}
+      \field{issn}{03784371}
+      \field{journaltitle}{Physica A: Statistical Mechanics and its Applications}
+      \field{langid}{english}
+      \field{month}{11}
+      \field{shortjournal}{Physica A: Statistical Mechanics and its Applications}
+      \field{title}{Estimated {{Correlation Matrices}} and {{Portfolio Optimization}}}
+      \field{urlday}{12}
+      \field{urlmonth}{7}
+      \field{urlyear}{2024}
+      \field{volume}{343}
+      \field{year}{2004}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{623\bibrangedash 634}
+      \range{pages}{12}
+      \verb{doi}
+      \verb 10.1016/j.physa.2004.05.079
+      \endverb
+      \verb{eprint}
+      \verb cond-mat/0305475
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/VKULY7YM/Pafka and Kondor - 2004 - Estimated Correlation Matrices and Portfolio Optim.pdf
+      \endverb
+      \verb{urlraw}
+      \verb http://arxiv.org/abs/cond-mat/0305475
+      \endverb
+      \verb{url}
+      \verb http://arxiv.org/abs/cond-mat/0305475
+      \endverb
+      \keyw{Condensed Matter - Statistical Mechanics,Quantitative Finance - Statistical Finance}
+    \endentry
+    \entry{rosenowPortfolioOptimizationRandom2002}{article}{}
+      \name{author}{4}{}{%
+        {{hash=715eaf51183e0b6959f9c226bc1b2f25}{%
+           family={Rosenow},
+           familyi={R\bibinitperiod},
+           given={B.},
+           giveni={B\bibinitperiod}}}%
+        {{hash=24b91fc6be5e20007e541572406ebc38}{%
+           family={Plerou},
+           familyi={P\bibinitperiod},
+           given={V.},
+           giveni={V\bibinitperiod}}}%
+        {{hash=50d0df6bd7d7ba70a925c9c0b0f411bc}{%
+           family={Gopikrishnan},
+           familyi={G\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+        {{hash=45a8a9497a8519b55aa73226f78b4cf2}{%
+           family={Stanley},
+           familyi={S\bibinitperiod},
+           given={H.\bibnamedelimi E.},
+           giveni={H\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IOP Publishing}%
+      }
+      \strng{namehash}{b0bf4af18a30513e7bfa9e9f77a6dacc}
+      \strng{fullhash}{4d4f9e5d139b823fa44ef70aa431aa68}
+      \strng{bibnamehash}{4d4f9e5d139b823fa44ef70aa431aa68}
+      \strng{authorbibnamehash}{4d4f9e5d139b823fa44ef70aa431aa68}
+      \strng{authornamehash}{b0bf4af18a30513e7bfa9e9f77a6dacc}
+      \strng{authorfullhash}{4d4f9e5d139b823fa44ef70aa431aa68}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Portfolio optimization and the random magnet problem, B. Rosenow, V. Plerou, P. Gopikrishnan, H. E. Stanley}
+      \field{day}{1}
+      \field{issn}{0295-5075}
+      \field{journaltitle}{Europhysics Letters}
+      \field{langid}{english}
+      \field{month}{8}
+      \field{number}{4}
+      \field{shortjournal}{EPL}
+      \field{title}{Portfolio Optimization and the Random Magnet Problem}
+      \field{urlday}{17}
+      \field{urlmonth}{7}
+      \field{urlyear}{2024}
+      \field{volume}{59}
+      \field{year}{2002}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{500}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1209/epl/i2002-00135-4
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/PM4M9KXE/Rosenow et al. - 2002 - Portfolio optimization and the random magnet probl.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://iopscience.iop.org/article/10.1209/epl/i2002-00135-4/meta
+      \endverb
+      \verb{url}
+      \verb https://iopscience.iop.org/article/10.1209/epl/i2002-00135-4/meta
+      \endverb
+    \endentry
+  \enddatalist
+  \missing{bredinDoesGoldGlitter2015}
+  \missing{cinerHedgesSafeHavens2013}
+\endrefsection
+\endinput
+
