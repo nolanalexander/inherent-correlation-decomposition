@@ -52,7 +52,7 @@ tickers = [
     f'XU1 {roll_code} Index',
     f'TY1 {roll_code} Comdty',
     f'RX1 {roll_code} Comdty',
-    f'XM1 {roll_code} Comdty',
+    f'JB1 {roll_code} Comdty',
     'CADUSD Curncy',
     'EURUSD Curncy',
     'JPYUSD Curncy',
@@ -67,7 +67,7 @@ weights_by_ticker = {
     'XU1 Index': 0.1,
     'TY1 Comdty': 0.9,
     'RX1 Comdty': -0.9,
-    'XM1 Comdty': 0.8,
+    'JB1 Comdty': 0.8,
     'CADUSD Curncy': 0.1,
     'EURUSD Curncy': 0.15,
     'JPYUSD Curncy': 0.1,
@@ -82,7 +82,7 @@ asset_class_by_ticker = {
     'XU1 Index': 'Equity',
     'TY1 Comdty': 'Fixed Income',
     'RX1 Comdty': 'Fixed Income',
-    'XM1 Comdty': 'Fixed Income',
+    'JB1 Comdty': 'Fixed Income',
     'CADUSD Curncy': 'FX',
     'EURUSD Curncy': 'FX',
     'JPYUSD Curncy': 'FX',
@@ -94,6 +94,8 @@ try:
     price_df = pd.read_csv(os.path.join(raw_data_dir, 'icd_prices.csv'), index_col=0, parse_dates=True)
     price_df.columns = price_df.columns.str.replace(roll_code + ' ', '')
     price_df.columns.name = 'ticker'
+    tickers_stripped = [t.replace(roll_code + ' ', '') for t in tickers]
+    price_df = price_df[tickers_stripped]
     rets_df = price_df.pct_change(1).iloc[1:]
     rets_df = rets_df[rets_df.index <= '2025-08-01']
     logging.info(f"Loaded price data with shape {price_df.shape}")
@@ -136,7 +138,6 @@ try:
         use_dv01_pnl_approx=False,
         risk_column_names=['rc_lag_adj'],
         agg_col=None,
-        save_table=False,
         hist_calc_freq_days=1,
         filter_func=None,
         index_cols=['asset_class', 'ticker'],
@@ -157,7 +158,6 @@ try:
         use_dv01_pnl_approx=False,
         risk_column_names=['rc_lag_adj'],
         agg_col=None,
-        save_table=False,
         hist_calc_freq_days=1,
         filter_func=None,
         index_cols=['asset_class', 'ticker'],
@@ -178,7 +178,6 @@ try:
         use_dv01_pnl_approx=False,
         risk_column_names=['rc_lag_adj'],
         agg_col=None,
-        save_table=False,
         hist_calc_freq_days=1,
         filter_func=None,
         index_cols=['asset_class', 'ticker'],
@@ -262,93 +261,87 @@ try:
     # Simulate convergence using synthetic data (matching notebook approach)
     n_samples = 500
     n_dim = 5
+    n_bootstrap = 100
 
     mean = np.zeros(n_dim)
-    cov = np.full((n_dim, n_dim), 0.75)
-    np.fill_diagonal(cov, 1)
-
-    np.random.seed(0)  # For reproducibility
-    full_samp_df = pd.DataFrame(np.random.multivariate_normal(mean, cov, size=n_samples),
-                                columns=[f'Asset_{i}' for i in range(1, n_dim+1)])
-
-    # Calculate RC with expanding window (matching notebook: alpha=1)
-    rc_conv_df = pd.DataFrame(columns=full_samp_df.columns)
-    inherent_conv_df = pd.DataFrame(columns=full_samp_df.columns)
-    correlation_conv_df = pd.DataFrame(columns=full_samp_df.columns)
-
-    for i in tqdm(range(5, n_samples), desc="Calculating convergence"):
-        cur_full_samp_df = full_samp_df.iloc[:i]
-        try:
-            # RC using additive method (matching notebook)
-            cur_rc = rc.get_rc(cur_full_samp_df, alpha=1)
-            rc_conv_df.loc[i] = cur_rc
-
-            # Decomposition into inherent and correlation
-            cur_inher, cur_corr = rc.get_rc_parts(cur_full_samp_df, alpha=1, lag_adj=False)
-            inherent_conv_df.loc[i] = pd.Series(cur_inher).values
-            correlation_conv_df.loc[i] = pd.Series(cur_corr).values
-        except:
-            continue
+    cov_mat_true = np.full((n_dim, n_dim), 0.75)
+    np.fill_diagonal(cov_mat_true, 1)
 
     # Calculate theoretical population targets for reference lines
-    # Formula from notebook: target = np.sqrt(cov.sum().sum()) / n_dim
-    # For symmetric cov with var=1, corr=rho: sum(cov) = n + n*(n-1)*rho = 5 + 5*4*0.75 = 20
-    # sigma_p = sqrt(20) = 4.472, target = 4.472/5 = 0.894 per asset
-    target = np.sqrt(cov.sum().sum()) / n_dim
-
-    # Inherent RC per asset: w_i^2 * var_i / sigma_p = 1 * 1 / sigma_p
-    sigma_p = np.sqrt(cov.sum().sum())
-    inherent_target = 1 / sigma_p
-
-    # Correlation RC per asset: Total RC - Inherent RC
+    # sigma_p = sqrt(sum(cov)) for equal-weight unit-weight portfolio
+    sigma_p_true = np.sqrt(cov_mat_true.sum().sum())
+    target = sigma_p_true / n_dim
+    inherent_target = 1 / sigma_p_true
     corr_target = target - inherent_target
 
-    # Create 2x2 grid convergence figure
-    # Top left: RC, Top right: Inherent RC, Bottom left: empty, Bottom right: Correlation RC
+    window_sizes = np.arange(5, n_samples)
+
+    # Run bootstrap replications to build confidence bands
+    logging.info(f"Running {n_bootstrap} bootstrap replications for convergence confidence bands...")
+    # Shape: (n_bootstrap, n_window_sizes, n_dim)
+    rc_boot_arr = np.full((n_bootstrap, len(window_sizes), n_dim), np.nan)
+    inh_boot_arr = np.full((n_bootstrap, len(window_sizes), n_dim), np.nan)
+    corr_boot_arr = np.full((n_bootstrap, len(window_sizes), n_dim), np.nan)
+
+    for b in tqdm(range(n_bootstrap), desc="Bootstrap replications"):
+        np.random.seed(b)
+        boot_df = pd.DataFrame(
+            np.random.multivariate_normal(mean, cov_mat_true, size=n_samples),
+            columns=[f'Asset_{i}' for i in range(1, n_dim + 1)]
+        )
+        for idx, w in enumerate(window_sizes):
+            try:
+                sub_df = boot_df.iloc[:w]
+                cur_rc = rc.get_rc(sub_df, alpha=1)
+                cur_inh, cur_corr = rc.get_rc_parts(sub_df, alpha=1, lag_adj=False)
+                rc_boot_arr[b, idx] = np.array(list(cur_rc))
+                inh_boot_arr[b, idx] = np.array(list(cur_inh))
+                corr_boot_arr[b, idx] = np.array(list(cur_corr))
+            except Exception:
+                pass
+
+    # Aggregate across assets (sum) and compute percentiles across bootstrap replications
+    rc_total_boot = rc_boot_arr.sum(axis=2)        # (n_bootstrap, n_windows)
+    inh_total_boot = inh_boot_arr.sum(axis=2)
+    corr_total_boot = corr_boot_arr.sum(axis=2)
+
+    def _pct(arr: np.ndarray, q: float) -> np.ndarray:
+        return np.nanpercentile(arr, q, axis=0)
+
+    rc_med = _pct(rc_total_boot, 50)
+    rc_lo  = _pct(rc_total_boot, 5)
+    rc_hi  = _pct(rc_total_boot, 95)
+    inh_med = _pct(inh_total_boot, 50)
+    inh_lo  = _pct(inh_total_boot, 5)
+    inh_hi  = _pct(inh_total_boot, 95)
+    corr_med = _pct(corr_total_boot, 50)
+    corr_lo  = _pct(corr_total_boot, 5)
+    corr_hi  = _pct(corr_total_boot, 95)
+
+    # Create 2x2 grid convergence figure with bootstrap confidence bands
     fig, axes = plt.subplots(2, 2, figsize=(14, 12))
 
-    # Top left: Total RC convergence (stacked area plot)
-    ax1 = axes[0, 0]
-    rc_conv_df.plot.area(ax=ax1, alpha=0.8, xlim=(rc_conv_df.index.min(), rc_conv_df.index.max()))
-    ax1.set_title('RC Convergence for 5 Synthetic Assets', fontsize=14, fontweight='bold')
-    ax1.set_ylabel('Total RC', fontsize=11)
-    ax1.set_xlabel('Sample Count', fontsize=11)
-    for i in range(n_dim):
-        if i == 0:
-            ax1.axhline(y=target*(i+1), color='black', linestyle='--', label='Population RC')
-        else:
-            ax1.axhline(y=target*(i+1), color='black', linestyle='--')
-    ax1.legend(loc='upper right', fontsize=9)
+    def _plot_panel(ax: plt.Axes, med: np.ndarray, lo: np.ndarray, hi: np.ndarray,
+                    pop_target: float, ylabel: str, title: str) -> None:
+        ax.fill_between(window_sizes, lo, hi, alpha=0.25, color='steelblue', label='5th–95th pct (bootstrap)')
+        ax.plot(window_sizes, med, color='steelblue', linewidth=1.5, label='Median (bootstrap)')
+        ax.axhline(y=pop_target * n_dim, color='black', linestyle='--', linewidth=1.2, label='Population value')
+        ax.set_title(title, fontsize=14, fontweight='bold')
+        ax.set_ylabel(ylabel, fontsize=11)
+        ax.set_xlabel('Sample Count', fontsize=11)
+        ax.set_xlim(window_sizes[0], window_sizes[-1])
+        ax.legend(loc='upper right', fontsize=9)
+        ax.grid(alpha=0.3)
 
-    # Top right: Inherent RC convergence (stacked area plot)
-    ax2 = axes[0, 1]
-    inherent_conv_df.plot.area(ax=ax2, alpha=0.8, xlim=(inherent_conv_df.index.min(), inherent_conv_df.index.max()))
-    ax2.set_title('Inherent RC Convergence for 5 Synthetic Assets', fontsize=14, fontweight='bold')
-    ax2.set_ylabel('Total Inherent RC', fontsize=11)
-    ax2.set_xlabel('Sample Count', fontsize=11)
-    for i in range(n_dim):
-        if i == 0:
-            ax2.axhline(y=inherent_target*(i+1), color='black', linestyle='--', label='Population Inherent RC')
-        else:
-            ax2.axhline(y=inherent_target*(i+1), color='black', linestyle='--')
-    ax2.legend(loc='upper right', fontsize=9)
+    _plot_panel(axes[0, 0], rc_med, rc_lo, rc_hi, target,
+                'Total RC', 'RC Convergence for 5 Synthetic Assets')
+    _plot_panel(axes[0, 1], inh_med, inh_lo, inh_hi, inherent_target,
+                'Total Inherent RC', 'Inherent RC Convergence for 5 Synthetic Assets')
 
-    # Bottom left: Empty
-    ax3 = axes[1, 0]
-    ax3.axis('off')
+    axes[1, 0].axis('off')
 
-    # Bottom right: Correlation RC convergence (stacked area plot)
-    ax4 = axes[1, 1]
-    correlation_conv_df.plot.area(ax=ax4, alpha=0.8, xlim=(correlation_conv_df.index.min(), correlation_conv_df.index.max()))
-    ax4.set_title('Correlation RC Convergence for 5 Synthetic Assets', fontsize=14, fontweight='bold')
-    ax4.set_ylabel('Total Correlation RC', fontsize=11)
-    ax4.set_xlabel('Sample Count', fontsize=11)
-    for i in range(n_dim):
-        if i == 0:
-            ax4.axhline(y=corr_target*(i+1), color='black', linestyle='--', label='Population Correlation RC')
-        else:
-            ax4.axhline(y=corr_target*(i+1), color='black', linestyle='--')
-    ax4.legend(loc='upper right', fontsize=9)
+    _plot_panel(axes[1, 1], corr_med, corr_lo, corr_hi, corr_target,
+                'Total Correlation RC', 'Correlation RC Convergence for 5 Synthetic Assets')
 
     plt.tight_layout()
     plt.savefig(os.path.join(output_dir, 'rc_convergence.png'), dpi=300, bbox_inches='tight')
@@ -468,10 +461,13 @@ try:
     # ============================================================================
     # FIGURES 5, 6, 7: Three-panel plots for each portfolio
     # ============================================================================
+    ls_inherent_hist = None
+    ls_correlation_hist = None
+
     portfolios_config = [
         ('LS', risk_hist_df_ls, rets_df_stacked_by_weight['LS'], 'Long-Short', 'ls'),
         ('Eq', risk_hist_df_eq, rets_df_stacked_by_weight['Eq'], 'Equal-Weight', 'eq'),
-        ('RP', risk_hist_df_rp, rets_df_stacked_by_weight['RP'], 'Risk Parity', 'rp'),
+        ('RP', risk_hist_df_rp, rets_df_stacked_by_weight['RP'], 'Inverse-Volatility', 'rp'),
     ]
 
     figure_numbers = [5, 6, 7]
@@ -486,6 +482,9 @@ try:
         # Calculate decomposition history
         logging.info(f"  Calculating RC decomposition history for {port_name}...")
         inherent_df, correlation_df = calculate_rc_decomp_history(rets_stacked, lookback, alpha)
+        if port_code == 'LS':
+            ls_inherent_hist = inherent_df.copy()
+            ls_correlation_hist = correlation_df.copy()
         inherent_df = inherent_df * 100
         correlation_df = correlation_df * 100
         logging.info(f"  Inherent RC history shape: {inherent_df.shape}")
@@ -646,6 +645,22 @@ try:
     ivol_by_ticker = ivol_srs_ls.droplevel('asset_class') if isinstance(ivol_srs_ls.index, pd.MultiIndex) else ivol_srs_ls
     rc_comparison['iVol'] = rc_comparison['ticker'].map(ivol_by_ticker)
 
+    # Compute X-sigma-rho correlation factor rho(r_a, r_p) for each position.
+    # From X-sigma-rho: RC(a) = w_a * sigma_a * rho(r_a, r_p), so
+    # rho(r_a, r_p) = cov(w_a * r_a, r_p) / (sigma_{w_a * r_a} * sigma_p)
+    # Using weighted PnL returns, cov(w_a * r_a, r_p) = row sum of the covariance matrix.
+    ls_port_cov_mat = rc.weighted_cov(ls_rets_df_lookback, alpha=alpha, lag_adj=True)
+    ls_port_vol = rc.weighted_sd(ls_rets_df_lookback.sum(axis=1), alpha=alpha)
+    ls_asset_weighted_vols = pd.Series(
+        np.sqrt(np.diag(ls_port_cov_mat)), index=ls_port_cov_mat.index
+    )
+    # rho(r_a, r_p): correlation of each position's weighted return with the full portfolio
+    ls_cov_with_port = ls_port_cov_mat.sum(axis=1)
+    xsr_rho_srs = ls_cov_with_port / (ls_asset_weighted_vols * ls_port_vol)
+    xsr_rho_by_ticker = xsr_rho_srs.droplevel('asset_class') if isinstance(xsr_rho_srs.index, pd.MultiIndex) else xsr_rho_srs
+    rc_comparison['XSR Corr'] = rc_comparison['ticker'].map(xsr_rho_by_ticker)
+    logging.info(f"X-sigma-rho correlation factors:\n{xsr_rho_srs.tail()}")
+
     # Add MDD placeholder (would need actual drawdown calculation)
     # For now, use a simple rolling max drawdown approximation
     mdd_dict = {}
@@ -659,10 +674,109 @@ try:
             mdd_dict[ticker] = 0
     rc_comparison['MDD'] = rc_comparison['ticker'].map(mdd_dict)
 
-    # Reorder columns to match paper Table 4: Ticker, RC, Inherent RC, Correlation RC, iVol, MDD
-    rc_comparison = rc_comparison[['ticker', 'RC', 'Inh. RC', 'Corr. RC', 'iVol', 'MDD']]
+    # Reorder columns: Ticker, RC, Inherent RC, Correlation RC, XSR Corr, iVol, MDD
+    rc_comparison = rc_comparison[['ticker', 'RC', 'Inh. RC', 'Corr. RC', 'XSR Corr', 'iVol', 'MDD']]
     rc_comparison.to_csv(os.path.join(output_dir, 'last_rc_comparison.csv'), index=False)
     logging.info(f"  Saved: {os.path.join(output_dir, 'last_rc_comparison.csv')}")
+
+    # ============================================================================
+    # CRISIS ATTRIBUTION TABLE
+    # ============================================================================
+    logging.info("Generating crisis period RC attribution table...")
+    if ls_inherent_hist is not None and ls_correlation_hist is not None:
+        ls_inh_hist_pct = ls_inherent_hist * 100
+        ls_corr_hist_pct = ls_correlation_hist * 100
+
+        # Each entry: crisis label, asset class, pre-crisis window, crisis window.
+        # Pre-crisis window: the calendar year (or half-year) immediately before the event.
+        # Crisis window: the period of peak stress for the named episode.
+        crisis_defs = [
+            {
+                'name': 'Pre-GFC (2007)', 'asset_class': 'Equity',
+                'pre_start': '2006-01-01', 'pre_end': '2006-12-31',
+                'crisis_start': '2007-01-01', 'crisis_end': '2007-12-31',
+            },
+            {
+                'name': 'GFC Peak (2008-09)', 'asset_class': 'Equity',
+                'pre_start': '2008-01-01', 'pre_end': '2008-08-31',
+                'crisis_start': '2008-09-01', 'crisis_end': '2009-03-31',
+            },
+            {
+                'name': 'GFC Peak (2008-09)', 'asset_class': 'Commodity',
+                'pre_start': '2008-01-01', 'pre_end': '2008-08-31',
+                'crisis_start': '2008-09-01', 'crisis_end': '2009-03-31',
+            },
+            {
+                'name': 'European Debt (2011-12)', 'asset_class': 'Fixed Income',
+                'pre_start': '2010-01-01', 'pre_end': '2010-12-31',
+                'crisis_start': '2011-06-01', 'crisis_end': '2012-06-30',
+            },
+            {
+                'name': 'Covid (2020)', 'asset_class': 'Equity',
+                'pre_start': '2019-10-01', 'pre_end': '2020-01-31',
+                'crisis_start': '2020-02-01', 'crisis_end': '2020-04-30',
+            },
+            {
+                'name': 'Covid (2020)', 'asset_class': 'Commodity',
+                'pre_start': '2019-10-01', 'pre_end': '2020-01-31',
+                'crisis_start': '2020-02-01', 'crisis_end': '2020-04-30',
+            },
+            {
+                'name': 'Fed Tightening (2022)', 'asset_class': 'Fixed Income',
+                'pre_start': '2021-07-01', 'pre_end': '2021-12-31',
+                'crisis_start': '2022-01-01', 'crisis_end': '2022-12-31',
+            },
+        ]
+
+        crisis_attr_rows = []
+        for crisis_def in crisis_defs:
+            ac = crisis_def['asset_class']
+            if ac not in ls_inh_hist_pct.columns:
+                logging.warning(f"  Asset class '{ac}' missing from historical data; skipping.")
+                continue
+            pre_mask = (
+                (ls_inh_hist_pct.index >= pd.Timestamp(crisis_def['pre_start'])) &
+                (ls_inh_hist_pct.index <= pd.Timestamp(crisis_def['pre_end']))
+            )
+            crisis_mask = (
+                (ls_inh_hist_pct.index >= pd.Timestamp(crisis_def['crisis_start'])) &
+                (ls_inh_hist_pct.index <= pd.Timestamp(crisis_def['crisis_end']))
+            )
+            if pre_mask.sum() == 0 or crisis_mask.sum() == 0:
+                logging.warning(f"  No data for '{crisis_def['name']}' / {ac}; skipping.")
+                continue
+            pre_inh = ls_inh_hist_pct.loc[pre_mask, ac].mean()
+            pre_corr = ls_corr_hist_pct.loc[pre_mask, ac].mean()
+            crisis_inh = ls_inh_hist_pct.loc[crisis_mask, ac].mean()
+            crisis_corr = ls_corr_hist_pct.loc[crisis_mask, ac].mean()
+            crisis_attr_rows.append({
+                'Crisis Period': crisis_def['name'],
+                'Asset Class': ac,
+                'Pre Inh': pre_inh,
+                'Pre Corr': pre_corr,
+                'Crisis Inh': crisis_inh,
+                'Crisis Corr': crisis_corr,
+                'Delta Inh': crisis_inh - pre_inh,
+                'Delta Corr': crisis_corr - pre_corr,
+            })
+            logging.info(
+                f"  {crisis_def['name']} / {ac}: "
+                f"pre=({pre_inh:.3f}, {pre_corr:.3f}), "
+                f"crisis=({crisis_inh:.3f}, {crisis_corr:.3f}), "
+                f"delta=({crisis_inh - pre_inh:+.3f}, {crisis_corr - pre_corr:+.3f})"
+            )
+
+        crisis_attr_df = pd.DataFrame(crisis_attr_rows)
+        crisis_attr_path = os.path.join(output_dir, 'ls_crisis_attribution.csv')
+        crisis_attr_df.to_csv(crisis_attr_path, index=False)
+        logging.info(f"  Saved: {crisis_attr_path}")
+        latex_tables_dir = os.path.join('..', 'latex', 'tables')
+        hlp.mkdir(latex_tables_dir)
+        crisis_attr_df.to_csv(os.path.join(latex_tables_dir, 'ls_crisis_attribution.csv'), index=False)
+        logging.info(f"  Saved: {os.path.join(latex_tables_dir, 'ls_crisis_attribution.csv')}")
+        logging.info(f"Crisis attribution table tail:\n{crisis_attr_df.tail()}")
+    else:
+        logging.warning("LS historical decomposition not captured; skipping crisis attribution.")
 
     logging.info("=" * 80)
     logging.info("All figures and tables generated successfully!")

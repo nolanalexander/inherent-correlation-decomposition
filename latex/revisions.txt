@@ -1,0 +1,63 @@
+Summary of changes made to "On the Structure of Risk Contribution: A Leave-One-Out
+Decomposition into Inherent and Correlation Risk" in response to the
+IJTAF-D-26-00141 referee report
+
+Comment 1 (Novelty, rescaling, risk-budgeting literature)
+
+- Section 3 was rewritten to use cov(r_a, r_p - w_a r_a) directly instead of the renormalized (r_p - w_a r_a)/(1 - w_a) form, which is well defined for arbitrary weights including short and levered positions.
+- The three problems with the rescaling that the referee identified are now stated explicitly in Section 3: undefined at w_a = 1, reversed sign for w_a > 1, and the implicit weight-sum assumption.
+- Litterman (1996), Qian (2005), and Roncalli (2014) are now cited in the introduction, Section 2, Section 3, and the conclusion.
+- The Mignacca-Fusai closed-form expression for iVol was removed from Section 3 because its (1 - w_a) denominator is exactly the rescaling we criticize elsewhere; Mignacca and Fusai are still cited in Section 2.
+
+
+Comment 2 (Link with iVol as exact identity)
+
+- Section 4.2 now derives the exact identity Var(r_p - w_a r_a) = sigma_p * (sigma_p - RC_inh - 2 * RC_corr), labeled eq:ivol_exact, replacing the previous verbal analogy.
+- The asymmetry between the two components (inherent enters once, correlation enters twice) is noted and used to motivate the discrete hedging condition in Section 4.3.
+
+
+Comment 3 (Hedging condition)
+
+- The discrete hedging condition was corrected to RC_corr(a) < -(1/2) * RC_inh(a), derived from eq:ivol_exact and labeled eq:discrete_hedge, with the marginal condition RC(a) < 0 retained and contrasted explicitly.
+- The over-hedged counter-example from the referee report (h = 1.5, rho_XH = -1, giving sigma_p = 0.5 and RC(H) = 1.5 > 0) is worked out in Section 4.3.
+- Section 5.1 identifies RX1 as a concrete instance of the over-hedged case in the empirical LS portfolio.
+
+
+Comment 4 (Properties of the components)
+
+- The abstract no longer describes the inherent component as independent of the portfolio, and Section 4.3 states explicitly that RC_inh depends on sigma_p through the denominator.
+- The sign claim was corrected to note that RC_corr depends on both the sign of w_a and the sign of cov(r_a, r_p - w_a r_a), so short positions with positive underlying covariance can have negative RC_corr.
+- A new Granularity paragraph in Section 4.3 explains that splitting a position into n identical tranches reduces RC_inh by factor n and raises RC_corr correspondingly, with the caveat echoed in Section 4.4 and the conclusion.
+
+
+Comment 5 (Appendix A)
+
+- The appendix is titled "iVol Non-additivity" and proves the bound sum iVol(a) <= sigma_p for all weight vectors, including short and levered positions, using only the triangle inequality and the return identity sum(r_p - w_a r_a) = (N-1) r_p.
+- No long-only restriction is imposed: the earlier renormalized definition sigma_{p\{a}} = sqrt(Var(r_p - w_a r_a)) / (1 - w_a) required 0 <= w_a <= 1, but the paper uses the non-renormalized definition sigma_{p\{a}} = sqrt(Var(r_p - w_a r_a)) throughout, for which the bound holds universally.
+- The w = (2, -1) counter-example from the referee report is not included because it does not constitute a counter-example under the non-renormalized definition the paper uses.
+- iVol non-additivity is framed as well known and has been removed from the list of principal contributions.
+
+
+Comment 6 (Empirical section inconsistencies)
+
+- All numeric claims in Section 5.1 were cross-checked against the CSVs and corrected where needed, including the identification of fixed income as the largest LS RC contributor and TY1 as the largest-RC position.
+- Table 4 caption was corrected from "by Asset Class" to "by Position" and the tornado figure caption now describes two side-by-side panels.
+- The iVol-vs-RC comparison was corrected to note that iVol can differ from RC in sign for RX1, XU1, and ES1, and in magnitude by an order of magnitude for CF1.
+- The "risk parity" portfolio was renamed throughout to "inverse-volatility (IV)" and described as naive risk parity rather than ERC.
+- Data and methodology details were added: daily volatility percentages, six-month rolling covariance with alpha = 0.99, XU1 late start.
+- The third fixed income position was changed from XM1 (Australian 10-year bond, quoted as 100-minus-yield, which caused artificially low volatility and an outsized inverse-volatility weight of ~55%) to JB1 (Japanese 10-year JGB, quoted in price terms).
+- MDD was reframed as a cumulative drawdown of the back-adjusted continuous series rather than a position-level portfolio risk measure.
+- The claim that LS weights in the tables sum to 10 was corrected to note that Table 1 shows pre-leverage weights summing to 1 and the effective weights after 10x leverage sum to 10.
+
+
+Comment 7 (Statistical behavior and time variation)
+
+- Section 4.5 now acknowledges the limitations of the stylized iid Gaussian convergence illustration and recommends delta-method or block-bootstrap standard errors in practical use.
+- Section 5.2 crisis narratives were softened as observational patterns rather than a formal attribution of covariance dynamics.
+
+
+Minor Comments
+
+- Section 2 now cites Litterman (1996), Qian (2005), and Roncalli (2014).
+- Figure 1 (the RC hierarchical-aggregation flowchart) was removed and replaced with a one-sentence note.
+- Typos were fixed, including "strict additive" to "strictly additive" in the conclusion.

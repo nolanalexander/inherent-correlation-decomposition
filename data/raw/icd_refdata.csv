@@ -1,0 +1,13 @@
+Asset Class,Ticker,Weight
+Commodity,CL1 Comdty,-0.05
+Commodity,NG1 Comdty,0.05
+Commodity,C 1 Comdty,-0.1
+Equity,ES1 Index,0.05
+Equity,CF1 Index,-0.2
+Equity,XU1 Index,0.1
+Fixed Income,TY1 Comdty,0.9
+Fixed Income,RX1 Comdty,-0.9
+Fixed Income,JB1 Comdty,0.8
+FX,CADUSD Curncy,0.1
+FX,EURUSD Curncy,0.15
+FX,JPYUSD Curncy,0.1

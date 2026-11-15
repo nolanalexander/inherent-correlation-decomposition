@@ -27,7 +27,7 @@ papers_dir: "papers"
 rc_decomp_subdir: "rc_decomp"
 
 # Data files
-price_data_file: "ivc_prices.csv"
+price_data_file: "icd_prices.csv"
 
 # Risk calculation parameters
 risk_params:
@@ -46,7 +46,7 @@ tickers:
   - "XU1 {roll_code} Index"
   - "TY1 {roll_code} Comdty"
   - "RX1 {roll_code} Comdty"
-  - "XM1 {roll_code} Comdty"
+  - "JB1 {roll_code} Comdty"
   - "CADUSD Curncy"
   - "EURUSD Curncy"
   - "JPYUSD Curncy"
@@ -61,7 +61,7 @@ weights:
   XU1_Index: 0.1
   TY1_Comdty: 0.9
   RX1_Comdty: -0.9
-  XM1_Comdty: 0.8
+  JB1_Comdty: 0.8
   CADUSD_Curncy: 0.1
   EURUSD_Curncy: 0.15
   JPYUSD_Curncy: 0.1
@@ -76,7 +76,7 @@ asset_classes:
   XU1_Index: "Equity"
   TY1_Comdty: "Fixed Income"
   RX1_Comdty: "Fixed Income"
-  XM1_Comdty: "Fixed Income"
+  JB1_Comdty: "Fixed Income"
   CADUSD_Curncy: "FX"
   EURUSD_Curncy: "FX"
   JPYUSD_Curncy: "FX"

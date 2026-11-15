@@ -1,0 +1,159 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath,amssymb}
+\usepackage{optidef}
+\usepackage[style=authoryear, backend=biber, natbib=true,
+uniquelist=false, uniquename=false, dashed=false,
+sorting=nyt, maxbibnames=99, minbibnames=99]{biblatex}
+
+% ---------------------------------------------------------------
+% Journal of Risk bibliography style (Chicago author-date / APA)
+% Surname, F. (Year). Title. Journal, Vol(No), Pages.
+% Year in parentheses; comma after journal title; comma before pages.
+% ---------------------------------------------------------------
+
+% --- Name format: "Surname, F." ---
+\DeclareNameAlias{sortname}{family-given}
+\DeclareNameAlias{default}{family-given}
+% Chicago author-date uses "and" (not "&") before the final author in the reference list
+\renewcommand*{\finalnamedelim}{\addcomma\space\bibstring{and}\addspace}
+
+% --- Suppress the automatic year that authoryear appends after author ---
+% authoryear prints year via labeldate+extradate right after the author;
+% we blank it out so our drivers can place the year explicitly.
+\renewbibmacro*{date+extradate}{}
+\renewbibmacro*{labeldate+extradate}{}
+
+% --- Field formats ---
+% Article title: plain
+\DeclareFieldFormat[article]{title}{#1}
+% Journal: italics
+\DeclareFieldFormat[article]{journaltitle}{\mkbibemph{#1}}
+% Book title: italics
+\DeclareFieldFormat[book]{title}{\mkbibemph{#1}}
+\DeclareFieldFormat[misc]{title}{#1}
+% Volume: plain (not bold)
+\DeclareFieldFormat[article]{volume}{#1}
+% Number: in parens
+\DeclareFieldFormat[article]{number}{\mkbibparens{#1}}
+% Pages: no "pp." prefix
+\DeclareFieldFormat{pages}{#1}
+% DOI: render as full https://doi.org/xxx hyperlink
+\DeclareFieldFormat{doi}{\ifhyperref{\href{https://doi.org/#1}{\nolinkurl{https://doi.org/#1}}}{\nolinkurl{https://doi.org/#1}}}
+
+% --- Article driver ---
+% Surname, F., and Lastname, I. (Year). Title. Journal, Vol(No), Pages. https://doi.org/xxx
+\DeclareBibliographyDriver{article}{%
+	\usebibmacro{bibindex}%
+	\usebibmacro{begentry}%
+	\usebibmacro{author}%
+	\addperiod\space
+	\mkbibparens{\printfield{year}}%
+	\addperiod\space
+	\printfield{title}%
+	\addperiod\space
+	\printfield{journaltitle}%
+	\addcomma\space
+	\printfield{volume}%
+	\printfield{number}%
+	\addcomma\space
+	\printfield{pages}%
+	\iffieldundef{doi}{}{\addperiod\space\printfield[doi]{doi}}%
+	\addperiod
+	\usebibmacro{finentry}%
+}
+
+% --- Book driver ---
+% Surname, F. (Year). Title. Publisher.
+\DeclareBibliographyDriver{book}{%
+	\usebibmacro{bibindex}%
+	\usebibmacro{begentry}%
+	\usebibmacro{author}%
+	\addperiod\space
+	\mkbibparens{\printfield{year}}%
+	\addperiod\space
+	\printfield{title}%
+	\addperiod\space
+	\printlist{publisher}%
+	\addperiod
+	\usebibmacro{finentry}%
+}
+
+% --- Misc/working paper driver ---
+\DeclareBibliographyDriver{misc}{%
+	\usebibmacro{bibindex}%
+	\usebibmacro{begentry}%
+	\usebibmacro{author}%
+	\addperiod\space
+	\mkbibparens{\printfield{year}}%
+	\addperiod\space
+	\printfield{title}%
+	\addperiod\space
+	\printfield{howpublished}%
+	\iffieldundef{doi}{}{\addperiod\space\printfield[doi]{doi}}%
+	\addperiod
+	\usebibmacro{finentry}%
+}
+
+% --- Online/preprint driver (e.g., NBER working papers, arXiv preprints) ---
+% Surname, F. (Year). Title. Working Paper No. X. https://doi.org/xxx
+\DeclareBibliographyDriver{online}{%
+	\usebibmacro{bibindex}%
+	\usebibmacro{begentry}%
+	\usebibmacro{author}%
+	\addperiod\space
+	\mkbibparens{\printfield{year}}%
+	\addperiod\space
+	\printfield{title}%
+	\addperiod\space
+	\iffieldundef{type}{}{\printfield{type}\iffieldundef{number}{}{\addspace No.\addspace\printfield{number}}}%
+	\iffieldundef{doi}{}{\addperiod\space\printfield[doi]{doi}}%
+	\addperiod
+	\usebibmacro{finentry}%
+}
+
+% --- Suppress unused fields (DOI retained per Journal of Risk guidelines) ---
+\AtEveryBibitem{%
+	\clearfield{url}%
+	\clearfield{urldate}%
+	\clearfield{eprint}%
+	\clearfield{eprinttype}%
+	\clearfield{note}%
+	\clearfield{issn}%
+	\clearfield{isbn}%
+	\clearfield{abstract}%
+	\clearfield{keywords}%
+	\clearfield{month}%
+	\clearfield{edition}%
+	\clearlist{language}%
+	\clearlist{location}%
+	\clearfield{address}%
+	\clearfield{series}%
+	\clearfield{pagetotal}%
+	\clearfield{shortjournal}%
+	\clearfield{pubstate}%
+}
+% Spacing between entries
+\setlength{\bibitemsep}{6pt}
+\setlength{\bibhang}{2em}
+
+% Redefine \cite to print ONLY the year, hyperlinked with a green box
+\DeclareCiteCommand{\cite}
+{}
+{\bibhyperref{\printfield{year}}}
+{\multicitedelim}
+{}
+% Keep \citeyear as alias
+\let\citeyear\cite
+\addbibresource{ivol_contribution.bib}
+\usepackage[toc,page]{appendix}
+\usepackage{mathtools}
+\usepackage{pgfplotstable}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{bm}
+\usepackage{authblk}
+\usepackage{hyperref}
+
+\newcommand\numberthis{\addtocounter{equation}{1}\tag{\theequation}}
