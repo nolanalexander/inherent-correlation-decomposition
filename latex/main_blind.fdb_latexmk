@@ -1,12 +1,13 @@
 # Fdb version 4
-["biber main_blind"] 1794756268.93994 "main_blind.bcf" "main_blind.bbl" "main_blind" 1794756285.44897 0
-  "ivol_contribution.bib" 1794697274.26434 21547 04c62b41bf59f0fcc5895151dff8d9a0 ""
-  "main_blind.bcf" 1794756285.30871 110123 a3e5a6cb8decedd069aa692814bde374 "pdflatex"
+["biber main_blind"] 1794868014.17013 "main_blind.bcf" "main_blind.bbl" "main_blind" 1794868033.31326 0
+  "ivol_contribution.bib" 1794777250.04834 27698 320df0cc4fd4f92a2aa21f70fa30c5b7 ""
+  "main_blind.bcf" 1794868033.24588 110672 bad0dca55d1e1bae4e1256bcb11ba9fb "pdflatex"
   (generated)
   "main_blind.bbl"
   "main_blind.blg"
   (rewritten before read)
-["pdflatex"] 1794756271.26526 "main_blind.tex" "main_blind.pdf" "main_blind" 1794756285.44943 0
+["pdflatex"] 1794868027.42204 "/Users/nolanalexander/Desktop/src/inherent-correlation-decomposition/latex/main_blind.tex" "main_blind.pdf" "main_blind" 1794868033.31345 0
+  "/Users/nolanalexander/Desktop/src/inherent-correlation-decomposition/latex/main_blind.tex" 1794868005.27584 630 e02f120913b2f2bfa92e1eeb495aba59 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/tfm/jknappen/ec/tcrm1000.tfm" 1136768653 1536 e07581a4bb3136ece9eeb4c3ffab8233 ""
@@ -55,9 +56,7 @@
   "/usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb" 1248133631 35469 70d41d2b9ea31d5d813066df7c99281c ""
   "/usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb" 1248133631 36912 b448ef9ad9d7228ec3c6e71005136d55 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1248133631 35752 024fb6c41858982481f6968b5fc26508 ""
-  "/usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb" 1248133631 32722 d7379af29a190c3f453aba36302ff5a9 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb" 1248133631 32362 179c33bbf43f19adbb3825bb4e36e57a ""
-  "/usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb" 1248133631 31809 8670ca339bf94e56da1fc21c80635e2a ""
   "/usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb" 1248133631 32762 224316ccc9ad3ca0423a14971cfa7fc1 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb" 1248133631 32726 0a1aea6fcd6468ee2cf64d891f5c43c8 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb" 1248133631 33993 9b89b85fd2d9df0482bd47194d1d3bf3 ""
@@ -265,18 +264,18 @@
   "/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1720800250.2863 5467645 128b85b7cde5f5edc5cb7f1dd7ff8736 ""
   "/usr/local/texlive/2024/texmf-var/web2c/pdftex/pdflatex.fmt" 1720800074 8221431 d82c126088649c12b74cb766b7b390c0 ""
   "/usr/local/texlive/2024/texmf.cnf" 1710266656 577 e590dabc9e28c5b61546e15f63eebcdf ""
-  "body.tex" 1794755845.76288 68223 5a0ad613e0e1a1a58a57326252acb301 ""
+  "body.tex" 1794794941.34259 53727 9ec76726598652886bffdbd5d84f3673 ""
   "figures/eq_rc_history_asset_group.png" 1791211974.18641 1439485 8a97d78db2a95a1282b40a864aab9517 ""
   "figures/ls_rc_history.png" 1791211974.19074 1059933 3dff95057229c4ede66487926d5b1163 ""
   "figures/ls_rc_history_asset_group.png" 1791211974.18875 1621670 595b269281d6cf5f5d16af5839b08900 ""
   "figures/rc_convergence.png" 1794711190.23242 555131 f1bbab764446fa390aebd2f3988039f7 ""
   "figures/rc_tornado.png" 1791211974.19186 184702 428b1a18ec12e70f8728461b51611b4b ""
   "figures/rp_rc_history_asset_group.png" 1791211974.19293 1657580 8194ff27c2d721c14d95ce701a5e80c9 ""
-  "main_blind.aux" 1794756285.30628 14072 b6c48032b9da5c5aa0e695fdb6e0e834 "pdflatex"
-  "main_blind.bbl" 1794756271.25197 37175 dad8dee9b6d30e9088c7827b9e4ddc1e "biber main_blind"
-  "main_blind.out" 1794756285.30793 2909 ddd157fc56dc95359f7fa09061c49551 "pdflatex"
-  "main_blind.run.xml" 1794756285.30941 2394 7264efcf2711898f2773ce00ea81b40b "pdflatex"
-  "main_blind.tex" 1794756227.99625 551 62947be1722752af8608dab2ed021e3d ""
+  "main_blind.aux" 1794868033.24322 16317 244f6c5849dfa8ad0c9c36d95e2cfff2 "pdflatex"
+  "main_blind.bbl" 1794868015.68633 56533 4ec67ba02a13eeae14cba65ed57c6550 "biber main_blind"
+  "main_blind.out" 1794868033.24525 3151 c1844aa578657262aa057646734d368e "pdflatex"
+  "main_blind.run.xml" 1794868033.24631 2394 7264efcf2711898f2773ce00ea81b40b "pdflatex"
+  "main_blind.tex" 1794868005.27584 630 e02f120913b2f2bfa92e1eeb495aba59 ""
   "preamble.tex" 1794755843.90932 4810 d4884053a692672f8dc8003ad5f9b5ae ""
   "tables/last_asset_class_rc_lag_adj_data.csv" 1791211974.19891 980 4d8e1d6a0d45590376a488bdd7d1504f ""
   "tables/last_rc_comparison.csv" 1794711072.28036 1596 e47143479097705b81821f0d3fde3560 ""

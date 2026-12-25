@@ -2371,23 +2371,29 @@
     <bcf:citekey order="7" intorder="1">dowdValueRiskNew1998</bcf:citekey>
     <bcf:citekey order="8" intorder="1">mignaccaIncrementalVolatilityRelated2023</bcf:citekey>
     <bcf:citekey order="9" intorder="1">grinoldActivePortfolioManagement1999</bcf:citekey>
-    <bcf:citekey order="10" intorder="1">littermanHotSpotsHedges1996</bcf:citekey>
-    <bcf:citekey order="11" intorder="1">qianFinancialInterpretationRisk2005d</bcf:citekey>
-    <bcf:citekey order="12" intorder="1">roncalliIntroductionRiskParity2014</bcf:citekey>
-    <bcf:citekey order="13" intorder="1">mencheroRiskContributionExposure2011</bcf:citekey>
-    <bcf:citekey order="14" intorder="1">mignaccaIncrementalVolatilityRelated2023</bcf:citekey>
-    <bcf:citekey order="15" intorder="1">chopraEffectErrorsMeans1993</bcf:citekey>
-    <bcf:citekey order="16" intorder="1">engleTheoreticalEmpiricalProperties2001a</bcf:citekey>
-    <bcf:citekey order="17" intorder="1">ledoitImprovedEstimationCovariance2003</bcf:citekey>
-    <bcf:citekey order="18" intorder="1">pafkaEstimatedCorrelationMatrices2004</bcf:citekey>
-    <bcf:citekey order="19" intorder="1">rosenowPortfolioOptimizationRandom2002</bcf:citekey>
-    <bcf:citekey order="20" intorder="1">mencheroRiskContributionExposure2011</bcf:citekey>
-    <bcf:citekey order="21" intorder="1">littermanHotSpotsHedges1996</bcf:citekey>
-    <bcf:citekey order="22" intorder="1">qianFinancialInterpretationRisk2005d</bcf:citekey>
-    <bcf:citekey order="23" intorder="1">roncalliIntroductionRiskParity2014</bcf:citekey>
-    <bcf:citekey order="24" intorder="1">ledoitImprovedEstimationCovariance2003</bcf:citekey>
-    <bcf:citekey order="25" intorder="1">pafkaEstimatedCorrelationMatrices2004</bcf:citekey>
-    <bcf:citekey order="26" intorder="1">rosenowPortfolioOptimizationRandom2002</bcf:citekey>
+    <bcf:citekey order="10" intorder="1">tascheRiskContributionsPerformance1999</bcf:citekey>
+    <bcf:citekey order="11" intorder="1">denaultCoherentAllocationRisk2001</bcf:citekey>
+    <bcf:citekey order="12" intorder="1">littermanHotSpotsHedges1996</bcf:citekey>
+    <bcf:citekey order="13" intorder="1">qianFinancialInterpretationRisk2005d</bcf:citekey>
+    <bcf:citekey order="14" intorder="1">roncalliIntroductionRiskParity2014</bcf:citekey>
+    <bcf:citekey order="15" intorder="1">mencheroRiskContributionExposure2011</bcf:citekey>
+    <bcf:citekey order="16" intorder="1">boudtEstimationDecompositionDownside2008</bcf:citekey>
+    <bcf:citekey order="17" intorder="1">meucciRiskContributionsGeneric2006</bcf:citekey>
+    <bcf:citekey order="18" intorder="1">roncalliRiskParityPortfolios2016a</bcf:citekey>
+    <bcf:citekey order="19" intorder="1">mignaccaIncrementalVolatilityRelated2023</bcf:citekey>
+    <bcf:citekey order="20" intorder="1">chopraEffectErrorsMeans1993</bcf:citekey>
+    <bcf:citekey order="21" intorder="1">engleTheoreticalEmpiricalProperties2001a</bcf:citekey>
+    <bcf:citekey order="22" intorder="1">ledoitImprovedEstimationCovariance2003</bcf:citekey>
+    <bcf:citekey order="23" intorder="1">mencheroRiskContributionExposure2011</bcf:citekey>
+    <bcf:citekey order="24" intorder="1">littermanHotSpotsHedges1996</bcf:citekey>
+    <bcf:citekey order="25" intorder="1">qianFinancialInterpretationRisk2005d</bcf:citekey>
+    <bcf:citekey order="26" intorder="1">roncalliIntroductionRiskParity2014</bcf:citekey>
+    <bcf:citekey order="27" intorder="1">staumNonnegativeRiskComponents2015</bcf:citekey>
+    <bcf:citekey order="28" intorder="1">ledoitImprovedEstimationCovariance2003</bcf:citekey>
+    <bcf:citekey order="29" intorder="1">mcneilQuantitativeRiskManagement2015</bcf:citekey>
+    <bcf:citekey order="30" intorder="1">olschewskyFiniteDifferenceMethods2016</bcf:citekey>
+    <bcf:citekey order="31" intorder="1">maillardPropertiesEquallyWeighted2010</bcf:citekey>
+    <bcf:citekey order="32" intorder="1">longinExtremeCorrelationInternational2001</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="nyt">

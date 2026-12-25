@@ -19,6 +19,47 @@
 
 \refsection{0}
   \datalist[entry]{nyt/global//global/global}
+    \entry{boudtEstimationDecompositionDownside2008}{article}{}
+      \name{author}{3}{}{%
+        {{hash=c8565698678051e17eea0f9e76d4159d}{%
+           family={Boudt},
+           familyi={B\bibinitperiod},
+           given={Kris},
+           giveni={K\bibinitperiod}}}%
+        {{hash=7b24d3d367538618a0221a9feef82844}{%
+           family={Peterson},
+           familyi={P\bibinitperiod},
+           given={Brian\bibnamedelima G.},
+           giveni={B\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+        {{hash=bfe24d7424176c316a13411797a3e71b}{%
+           family={Croux},
+           familyi={C\bibinitperiod},
+           given={Christophe},
+           giveni={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{979b0cae30ad7d791c935df83214e41c}
+      \strng{fullhash}{979b0cae30ad7d791c935df83214e41c}
+      \strng{bibnamehash}{979b0cae30ad7d791c935df83214e41c}
+      \strng{authorbibnamehash}{979b0cae30ad7d791c935df83214e41c}
+      \strng{authornamehash}{979b0cae30ad7d791c935df83214e41c}
+      \strng{authorfullhash}{979b0cae30ad7d791c935df83214e41c}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{The Journal of Risk}
+      \field{langid}{english}
+      \field{number}{2}
+      \field{shortjournal}{J. Risk}
+      \field{title}{Estimation and Decomposition of Downside Risk for Portfolios with Non-Normal Returns}
+      \field{volume}{11}
+      \field{year}{2008}
+      \field{dateera}{ce}
+      \field{pages}{79\bibrangedash 103}
+      \range{pages}{25}
+    \endentry
     \entry{chopraEffectErrorsMeans1993}{article}{}
       \name{author}{2}{}{%
         {{hash=902ba0dacb23d10cfef2698f2a806fd8}{%
@@ -69,6 +110,46 @@
       \endverb
       \verb{url}
       \verb http://pm-research.com/lookup/doi/10.3905/jpm.1993.409440
+      \endverb
+    \endentry
+    \entry{denaultCoherentAllocationRisk2001}{article}{}
+      \name{author}{1}{}{%
+        {{hash=ab31fe5d057403d7e96230af4446a887}{%
+           family={Denault},
+           familyi={D\bibinitperiod},
+           given={Michel},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{ab31fe5d057403d7e96230af4446a887}
+      \strng{fullhash}{ab31fe5d057403d7e96230af4446a887}
+      \strng{bibnamehash}{ab31fe5d057403d7e96230af4446a887}
+      \strng{authorbibnamehash}{ab31fe5d057403d7e96230af4446a887}
+      \strng{authornamehash}{ab31fe5d057403d7e96230af4446a887}
+      \strng{authorfullhash}{ab31fe5d057403d7e96230af4446a887}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{The Journal of Risk}
+      \field{langid}{english}
+      \field{number}{1}
+      \field{shortjournal}{J. Risk}
+      \field{title}{Coherent {{Allocation}} of {{Risk Capital}}}
+      \field{volume}{4}
+      \field{year}{2001}
+      \field{dateera}{ce}
+      \field{pages}{1\bibrangedash 34}
+      \range{pages}{34}
+      \verb{doi}
+      \verb 10.21314/jor.2001.053
+      \endverb
+      \verb{urlraw}
+      \verb https://www.risk.net/journal-risk/2161190/coherent-allocation-risk-capital
+      \endverb
+      \verb{url}
+      \verb https://www.risk.net/journal-risk/2161190/coherent-allocation-risk-capital
       \endverb
     \endentry
     \entry{dowdValueRiskNew1998}{book}{}
@@ -345,6 +426,124 @@
       \verb /Users/nolanalexander/Zotero/storage/JSSM8MUB/RiskMetrics Technical Document - Fourth Edition 19.pdf
       \endverb
     \endentry
+    \entry{longinExtremeCorrelationInternational2001}{article}{}
+      \name{author}{2}{}{%
+        {{hash=684f1fdc4eb7ed9cb470c091e23000d9}{%
+           family={Longin},
+           familyi={L\bibinitperiod},
+           given={François},
+           giveni={F\bibinitperiod}}}%
+        {{hash=904c9f06a9e346ff106ce3835591dd61}{%
+           family={Solnik},
+           familyi={S\bibinitperiod},
+           given={Bruno},
+           giveni={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{a3805bbee432b0875f38f0aeb7d076e4}
+      \strng{fullhash}{a3805bbee432b0875f38f0aeb7d076e4}
+      \strng{bibnamehash}{a3805bbee432b0875f38f0aeb7d076e4}
+      \strng{authorbibnamehash}{a3805bbee432b0875f38f0aeb7d076e4}
+      \strng{authornamehash}{a3805bbee432b0875f38f0aeb7d076e4}
+      \strng{authorfullhash}{a3805bbee432b0875f38f0aeb7d076e4}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Testing the hypothesis that international equity market correlation increases in volatile times is a difficult exercise and misleading results have often been reported in the past because of a spurious relationship between correlation and volatility. Using “extreme value theory” to model the multivariate distribution tails, we derive the distribution of extreme correlation for a wide class of return distributions. Empirically, we reject the null hypothesis of multivariate normality for the negative tail, but not for the positive tail. We also find that correlation is not related to market volatility per se but to the market trend. Correlation increases in bear markets, but not in bull markets.}
+      \field{issn}{1540-6261}
+      \field{journaltitle}{The Journal of Finance}
+      \field{langid}{english}
+      \field{number}{2}
+      \field{shortjournal}{J. Finance}
+      \field{title}{Extreme {{Correlation}} of {{International Equity Markets}}}
+      \field{urlday}{15}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{volume}{56}
+      \field{year}{2001}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{649\bibrangedash 676}
+      \range{pages}{28}
+      \verb{doi}
+      \verb 10.1111/0022-1082.00340
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/BTP5IFZF/Longin and Solnik - 2001 - Extreme Correlation of International Equity Markets.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/0022-1082.00340
+      \endverb
+      \verb{url}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/0022-1082.00340
+      \endverb
+    \endentry
+    \entry{maillardPropertiesEquallyWeighted2010}{article}{}
+      \name{author}{3}{}{%
+        {{hash=7538d05041e87a9a4eb1f1c239a3f3f5}{%
+           family={Maillard},
+           familyi={M\bibinitperiod},
+           given={Sébastien},
+           giveni={S\bibinitperiod}}}%
+        {{hash=5154fbe83c1d9bbdd2087d681506273c}{%
+           family={Roncalli},
+           familyi={R\bibinitperiod},
+           given={Thierry},
+           giveni={T\bibinitperiod}}}%
+        {{hash=b99d330d7352bc6e5045c9d792736e57}{%
+           family={Teïletche},
+           familyi={T\bibinitperiod},
+           given={Jérôme},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Portfolio Management Research}%
+      }
+      \strng{namehash}{0402aae55cee0e8cd2eac3e9033891a5}
+      \strng{fullhash}{0402aae55cee0e8cd2eac3e9033891a5}
+      \strng{bibnamehash}{0402aae55cee0e8cd2eac3e9033891a5}
+      \strng{authorbibnamehash}{0402aae55cee0e8cd2eac3e9033891a5}
+      \strng{authornamehash}{0402aae55cee0e8cd2eac3e9033891a5}
+      \strng{authorfullhash}{0402aae55cee0e8cd2eac3e9033891a5}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{{$<$}p{$>$}Minimum-variance portfolios and equally weighted portfolios have recently prompted great interest from both academic researchers and market practitioners because their construction does not rely on expected average returns and, therefore, is assumed to be robust. In this article, the authors consider a related approach in which the risk contribution from each portfolio component is made equal, maximizing the diversification of risk, at least, on an ex ante basis. Roughly speaking, the resulting portfolio is similar to a minimum-variance portfolio subject to a diversification constraint on the weights of its components. The authors derive the theoretical properties of such a portfolio and show that its volatility is located between those of minimum-variance and equally weighted portfolios. Empirical applications confirm that ranking. Equally weighted risk contribution portfolios appear to be an attractive alternative to minimum-variance and equally weighted portfolios and, therefore, could be considered a good trade-off between the two approaches in terms of absolute risk level, risk budgeting, and diversification.{$<$}/p{$><$}p{$><$}bold{$>$}TOPICS:{$<$}/bold{$>$} {$<$}ext-link{$>$}Portfolio construction{$<$}/ext-link{$>$}, {$<$}ext-link{$>$}analysis of individual factors/risk premia{$<$}/ext-link{$>$}, {$<$}ext-link{$>$}volatility measures{$<$}/ext-link{$><$}/p{$>$}}
+      \field{day}{31}
+      \field{issn}{0095-4918, 2168-8656}
+      \field{journaltitle}{The Journal of Portfolio Management}
+      \field{langid}{english}
+      \field{month}{7}
+      \field{number}{4}
+      \field{shortjournal}{J. Portf. Manag.}
+      \field{title}{The {{Properties}} of {{Equally Weighted Risk Contribution Portfolios}}}
+      \field{urlday}{15}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{volume}{36}
+      \field{year}{2010}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{60\bibrangedash 70}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.3905/jpm.2010.36.4.060
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/2SPT9R3B/Maillard et al. - 2010 - The Properties of Equally Weighted Risk Contribution Portfolios.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://www.pm-research.com/content/iijpormgmt/36/4/60
+      \endverb
+      \verb{url}
+      \verb https://www.pm-research.com/content/iijpormgmt/36/4/60
+      \endverb
+    \endentry
     \entry{markowitzPortfolioSelection1952}{article}{}
       \name{author}{1}{}{%
         {{hash=bdfa1c8585b5a4ae901315043a00f2f2}{%
@@ -392,6 +591,55 @@
       \verb{url}
       \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1952.tb01525.x
       \endverb
+    \endentry
+    \entry{mcneilQuantitativeRiskManagement2015}{book}{}
+      \name{author}{3}{}{%
+        {{hash=231761997efdbb6990d66a96c3623423}{%
+           family={McNeil},
+           familyi={M\bibinitperiod},
+           given={Alexander\bibnamedelima J.},
+           giveni={A\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=f1fff0c159b27e10b5aac97a148b11f4}{%
+           family={Frey},
+           familyi={F\bibinitperiod},
+           given={Rüdiger},
+           giveni={R\bibinitperiod}}}%
+        {{hash=1cb1372ef5a179bf72e7bc72d0a9c941}{%
+           family={Embrechts},
+           familyi={E\bibinitperiod},
+           given={Paul},
+           giveni={P\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Princeton University Press}%
+      }
+      \strng{namehash}{49d811ebdb242945d91e030441495bea}
+      \strng{fullhash}{49d811ebdb242945d91e030441495bea}
+      \strng{bibnamehash}{49d811ebdb242945d91e030441495bea}
+      \strng{authorbibnamehash}{49d811ebdb242945d91e030441495bea}
+      \strng{authornamehash}{49d811ebdb242945d91e030441495bea}
+      \strng{authorfullhash}{49d811ebdb242945d91e030441495bea}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{This book provides the most comprehensive treatment of the theoretical concepts and modelling techniques of quantitative risk management. Whether you are a financial risk analyst, actuary, regulator or student of quantitative finance, Quantitative Risk Management gives you the practical tools you need to solve real-world problems.Describing the latest advances in the field, Quantitative Risk Management covers the methods for market, credit and operational risk modelling. It places standard industry approaches on a more formal footing and explores key concepts such as loss distributions, risk measures and risk aggregation and allocation principles. The book's methodology draws on diverse quantitative disciplines, from mathematical finance and statistics to econometrics and actuarial mathematics. A primary theme throughout is the need to satisfactorily address extreme outcomes and the dependence of key risk drivers. Proven in the classroom, the book also covers advanced topics like credit derivatives.Fully revised and expanded to reflect developments in the field since the financial crisisFeatures shorter chapters to facilitate teaching and learningProvides enhanced coverage of Solvency II and insurance risk management and extended treatment of credit risk, including counterparty credit risk and CDO pricingIncludes a new chapter on market risk and new material on risk measures and risk aggregation}
+      \field{day}{26}
+      \field{eprinttype}{googlebooks}
+      \field{isbn}{978-0-691-16627-8}
+      \field{langid}{english}
+      \field{month}{5}
+      \field{pagetotal}{720}
+      \field{shorttitle}{Quantitative {{Risk Management}}}
+      \field{title}{Quantitative {{Risk Management}}: {{Concepts}}, {{Techniques}} and {{Tools}} - {{Revised Edition}}}
+      \field{year}{2015}
+      \field{dateera}{ce}
+      \verb{eprint}
+      \verb REQLogEACAAJ
+      \endverb
+      \keyw{Business & Economics / Finance / Financial Risk Management,Business & Economics / General,Mathematics / Game Theory,Mathematics / Mathematical Analysis}
     \endentry
     \entry{mencheroRiskContributionExposure2011}{article}{}
       \name{author}{2}{}{%
@@ -445,6 +693,58 @@
       \verb{url}
       \verb http://pm-research.com/lookup/doi/10.3905/jpm.2011.37.2.097
       \endverb
+    \endentry
+    \entry{meucciRiskContributionsGeneric2006}{online}{}
+      \name{author}{1}{}{%
+        {{hash=528407f2e422317bce047d32194610c5}{%
+           family={Meucci},
+           familyi={M\bibinitperiod},
+           given={Attilio},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Rochester, NY}%
+      }
+      \strng{namehash}{528407f2e422317bce047d32194610c5}
+      \strng{fullhash}{528407f2e422317bce047d32194610c5}
+      \strng{bibnamehash}{528407f2e422317bce047d32194610c5}
+      \strng{authorbibnamehash}{528407f2e422317bce047d32194610c5}
+      \strng{authornamehash}{528407f2e422317bce047d32194610c5}
+      \strng{authorfullhash}{528407f2e422317bce047d32194610c5}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We draw on regression analysis to decompose volatility, VaR and expected shortfall into arbitrary combinations or aggregations of risk factors and we present a simple recipe to implement this approach in practice.}
+      \field{day}{1}
+      \field{eprinttype}{Social Science Research Network}
+      \field{langid}{english}
+      \field{month}{7}
+      \field{number}{930034}
+      \field{pubstate}{prepublished}
+      \field{title}{Risk {{Contributions}} from {{Generic User-Defined Factors}}}
+      \field{type}{SSRN Scholarly Paper}
+      \field{urlday}{15}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2006}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{eprint}
+      \verb 930034
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/8G7322GF/Meucci - 2006 - Risk Contributions from Generic User-Defined Factors.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://papers.ssrn.com/abstract=930034
+      \endverb
+      \verb{url}
+      \verb https://papers.ssrn.com/abstract=930034
+      \endverb
+      \keyw{Euler identity,expected shortfall,marginal contributions,positive homogeneous risk measures,principal component analysis,regression analysis,risk attribution,risk factorization,tracking error,volatility}
     \endentry
     \entry{mignaccaIncrementalVolatilityRelated2023}{article}{}
       \name{author}{2}{}{%
@@ -502,66 +802,57 @@
       \verb https://www.pm-research.com/content/iijpormgmt/49/5/131
       \endverb
     \endentry
-    \entry{pafkaEstimatedCorrelationMatrices2004}{article}{}
-      \name{author}{2}{}{%
-        {{hash=0cfc0471be18d63ce5ca7e128c28a67c}{%
-           family={Pafka},
-           familyi={P\bibinitperiod},
-           given={Szilard},
+    \entry{olschewskyFiniteDifferenceMethods2016}{article}{}
+      \name{author}{3}{}{%
+        {{hash=684393502826563457bc40f3d042c74b}{%
+           family={Olschewsky},
+           familyi={O\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod}}}%
+        {{hash=088414b8d30177b08ed459b7d3318cfd}{%
+           family={Lüdemann},
+           familyi={L\bibinitperiod},
+           given={Stefan},
            giveni={S\bibinitperiod}}}%
-        {{hash=118842a538b810289f33b117b63c8fa1}{%
-           family={Kondor},
-           familyi={K\bibinitperiod},
-           given={Imre},
-           giveni={I\bibinitperiod}}}%
+        {{hash=a7f85e471e1ec613c369a7aee68aa014}{%
+           family={Poddig},
+           familyi={P\bibinitperiod},
+           given={Thorsten},
+           giveni={T\bibinitperiod}}}%
       }
-      \strng{namehash}{68e3ee1324827da19a6a2c2788a9f072}
-      \strng{fullhash}{68e3ee1324827da19a6a2c2788a9f072}
-      \strng{bibnamehash}{68e3ee1324827da19a6a2c2788a9f072}
-      \strng{authorbibnamehash}{68e3ee1324827da19a6a2c2788a9f072}
-      \strng{authornamehash}{68e3ee1324827da19a6a2c2788a9f072}
-      \strng{authorfullhash}{68e3ee1324827da19a6a2c2788a9f072}
-      \field{sortinit}{P}
-      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \strng{namehash}{a26c3ba2852b69f38601a01269876b37}
+      \strng{fullhash}{a26c3ba2852b69f38601a01269876b37}
+      \strng{bibnamehash}{a26c3ba2852b69f38601a01269876b37}
+      \strng{authorbibnamehash}{a26c3ba2852b69f38601a01269876b37}
+      \strng{authornamehash}{a26c3ba2852b69f38601a01269876b37}
+      \strng{authorfullhash}{a26c3ba2852b69f38601a01269876b37}
+      \field{sortinit}{O}
+      \field{sortinithash}{2cd7140a07aea5341f9e2771efe90aae}
       \field{extradatescope}{labelyear}
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{abstract}{Financial correlations play a central role in financial theory and also in many practical applications. From theoretical point of view, the key interest is in a proper description of the structure and dynamics of correlations. From practical point of view, the emphasis is on the ability of the developed models to provide the adequate input for the numerous portfolio and risk management procedures used in the financial industry. This is crucial, since it has been long argued that correlation matrices determined from financial series contain a relatively large amount of noise and, in addition, most of the portfolio and risk management techniques used in practice can be quite sensitive to the inputs. In this paper we introduce a model (simulation)-based approach which can be used for a systematic investigation of the effect of the different sources of noise in financial correlations in the portfolio and risk management context. To illustrate the usefulness of this framework, we develop several toy models for the structure of correlations and, by considering the finiteness of the time series as the only source of noise, we compare the performance of several correlation matrix estimators introduced in the academic literature and which have since gained also a wide practical use. Based on this experience, we believe that our simulation-based approach can also be useful for the systematic investigation of several other problems of much interest in finance.}
-      \field{eprinttype}{arXiv}
-      \field{issn}{03784371}
-      \field{journaltitle}{Physica A: Statistical Mechanics and its Applications}
+      \field{abstract}{This paper studies the use of finite difference methods for estimating risk contributions.}
+      \field{day}{17}
+      \field{journaltitle}{Journal of Risk}
       \field{langid}{english}
-      \field{month}{11}
-      \field{shortjournal}{Phys. Stat. Mech. Its Appl.}
-      \field{title}{Estimated {{Correlation Matrices}} and {{Portfolio Optimization}}}
-      \field{urlday}{12}
-      \field{urlmonth}{7}
-      \field{urlyear}{2024}
-      \field{volume}{343}
-      \field{year}{2004}
+      \field{month}{6}
+      \field{shortjournal}{J. Risk}
+      \field{title}{Finite Difference Methods for Estimating Marginal Risk Contributions in Asset Management}
+      \field{urlday}{15}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2016}
       \field{dateera}{ce}
       \field{urldateera}{ce}
-      \field{pages}{623\bibrangedash 634}
-      \range{pages}{12}
-      \verb{doi}
-      \verb 10.1016/j.physa.2004.05.079
-      \endverb
-      \verb{eprint}
-      \verb cond-mat/0305475
-      \endverb
-      \verb{file}
-      \verb /Users/nolanalexander/Zotero/storage/VKULY7YM/Pafka and Kondor - 2004 - Estimated Correlation Matrices and Portfolio Optim.pdf
-      \endverb
       \verb{urlraw}
-      \verb http://arxiv.org/abs/cond-mat/0305475
+      \verb https://www.risk.net/journal-of-risk/2461990/finite-difference-methods-for-estimating-marginal-risk-contributions-in-asset-management
       \endverb
       \verb{url}
-      \verb http://arxiv.org/abs/cond-mat/0305475
+      \verb https://www.risk.net/journal-of-risk/2461990/finite-difference-methods-for-estimating-marginal-risk-contributions-in-asset-management
       \endverb
-      \keyw{Condensed Matter - Statistical Mechanics,Quantitative Finance - Statistical Finance}
     \endentry
-    \entry{qianFinancialInterpretationRisk2005d}{article}{}
+    \entry{qianFinancialInterpretationRisk2005d}{online}{}
       \name{author}{1}{}{%
         {{hash=b35f5f65f008e40f68ff9759ebbc33ba}{%
            family={Qian},
@@ -581,16 +872,89 @@
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{shorttitle}
-      \field{journaltitle}{Journal of Investment Management}
+      \field{abstract}{There are lingering questions in the financial industry regarding the concepts of risk contribution and risk budgeting. The questions stem from both the simple belief that risks are non-additive and a lack of financial intuition behind mathematical definitions of these concepts. This paper demonstrates that these questions are misguided, by both providing and analyzing risk contribution's financial interpretation. The interpretation is based on expected contribution to potential losses of a portfolio. We show risk contribution, defined through either standard deviation or value at risk (VaR), is closely linked to the expected contribution to the losses. In a sense, risk contribution or risk budgeting can be regarded as loss contribution or loss budgeting. We also provide empirical evidences of this interpretation using asset allocation portfolios of stocks and bonds. Our results should dispel any doubts toward the validity of the risk contribution concept. In the case of VaR contribution, our use of Cornish-Fisher expansion method provides practitioners an efficient way to calculate risk contributions or risk budgets of portfolios with non-normal underlying returns.}
+      \field{eprinttype}{SSRN}
       \field{langid}{english}
-      \field{number}{4}
+      \field{pubstate}{prepublished}
       \field{shorttitle}{On the {{Financial Interpretation}} of {{Risk Contribution}}}
       \field{title}{On the {{Financial Interpretation}} of {{Risk Contribution}}: {{Risk Budgets Do Add Up}}}
-      \field{volume}{4}
-      \field{year}{2006}
+      \field{urlday}{28}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
+      \field{year}{2005}
       \field{dateera}{ce}
-      \field{pages}{41\bibrangedash 51}
-      \range{pages}{11}
+      \field{urldateera}{ce}
+      \verb{doi}
+      \verb 10.2139/ssrn.684221
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/AWVT2VTY/Qian - 2005 - On the Financial Interpretation of Risk Contribution Risk Budgets Do Add Up.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://www.ssrn.com/abstract=684221
+      \endverb
+      \verb{url}
+      \verb https://www.ssrn.com/abstract=684221
+      \endverb
+    \endentry
+    \entry{roncalliRiskParityPortfolios2016a}{article}{}
+      \name{author}{2}{}{%
+        {{hash=20f01dcfca76aa05706ec75014f8e3e9}{%
+           family={Roncalli},
+           familyi={R\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+        {{hash=7c8b041e5c71100d2a1b761ac7c1abd6}{%
+           family={Weisang},
+           familyi={W\bibinitperiod},
+           given={G.},
+           giveni={G\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Routledge}%
+      }
+      \strng{namehash}{619bd39f7a8fe64067218b8693a494e4}
+      \strng{fullhash}{619bd39f7a8fe64067218b8693a494e4}
+      \strng{bibnamehash}{619bd39f7a8fe64067218b8693a494e4}
+      \strng{authorbibnamehash}{619bd39f7a8fe64067218b8693a494e4}
+      \strng{authornamehash}{619bd39f7a8fe64067218b8693a494e4}
+      \strng{authorfullhash}{619bd39f7a8fe64067218b8693a494e4}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Portfolio construction and risk budgeting are the focus of many studies by academics and practitioners. In particular, diversification has spawned much interest and has been defined very differently. In this paper, we analyse a method to achieve portfolio diversification based on the decomposition of the portfolio’s risk into risk factor contributions. First, we expose the relationship between risk factor and asset contributions. Secondly, we formulate the diversification problem in terms of risk factors as an optimization program. Finally, we illustrate our methodology with a real example of building a strategic asset allocation based on economic factors for a pension fund facing liability constraints.}
+      \field{day}{3}
+      \field{issn}{1469-7688}
+      \field{journaltitle}{Quantitative Finance}
+      \field{month}{3}
+      \field{number}{3}
+      \field{shortjournal}{Quant. Finance}
+      \field{title}{Risk Parity Portfolios with Risk Factors}
+      \field{urlday}{15}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{volume}{16}
+      \field{year}{2016}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{377\bibrangedash 388}
+      \range{pages}{12}
+      \verb{doi}
+      \verb 10.1080/14697688.2015.1046907
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/HT8ASI3F/Roncalli and Weisang - 2016 - Risk parity portfolios with risk factors.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1080/14697688.2015.1046907
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1080/14697688.2015.1046907
+      \endverb
+      \keyw{C58,C60,Concentration,Diversification,ERC portfolio,Factor model,G11,Risk budgeting,Risk parity,Strategic asset allocation}
     \endentry
     \entry{roncalliIntroductionRiskParity2014}{book}{}
       \name{author}{1}{}{%
@@ -626,73 +990,74 @@
       \field{year}{2014}
       \field{dateera}{ce}
     \endentry
-    \entry{rosenowPortfolioOptimizationRandom2002}{article}{}
-      \name{author}{4}{}{%
-        {{hash=715eaf51183e0b6959f9c226bc1b2f25}{%
-           family={Rosenow},
-           familyi={R\bibinitperiod},
-           given={B.},
-           giveni={B\bibinitperiod}}}%
-        {{hash=24b91fc6be5e20007e541572406ebc38}{%
-           family={Plerou},
-           familyi={P\bibinitperiod},
-           given={V.},
-           giveni={V\bibinitperiod}}}%
-        {{hash=50d0df6bd7d7ba70a925c9c0b0f411bc}{%
-           family={Gopikrishnan},
-           familyi={G\bibinitperiod},
-           given={P.},
-           giveni={P\bibinitperiod}}}%
-        {{hash=45a8a9497a8519b55aa73226f78b4cf2}{%
-           family={Stanley},
+    \entry{staumNonnegativeRiskComponents2015}{article}{}
+      \name{author}{1}{}{%
+        {{hash=9e3be27899f738e68cfdce42673ab88e}{%
+           family={Staum},
            familyi={S\bibinitperiod},
-           given={H.\bibnamedelimi E.},
-           giveni={H\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+           given={Jeremy},
+           giveni={J\bibinitperiod}}}%
       }
-      \list{publisher}{1}{%
-        {IOP Publishing}%
-      }
-      \strng{namehash}{b0bf4af18a30513e7bfa9e9f77a6dacc}
-      \strng{fullhash}{4d4f9e5d139b823fa44ef70aa431aa68}
-      \strng{bibnamehash}{4d4f9e5d139b823fa44ef70aa431aa68}
-      \strng{authorbibnamehash}{4d4f9e5d139b823fa44ef70aa431aa68}
-      \strng{authornamehash}{b0bf4af18a30513e7bfa9e9f77a6dacc}
-      \strng{authorfullhash}{4d4f9e5d139b823fa44ef70aa431aa68}
-      \field{sortinit}{R}
-      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \strng{namehash}{9e3be27899f738e68cfdce42673ab88e}
+      \strng{fullhash}{9e3be27899f738e68cfdce42673ab88e}
+      \strng{bibnamehash}{9e3be27899f738e68cfdce42673ab88e}
+      \strng{authorbibnamehash}{9e3be27899f738e68cfdce42673ab88e}
+      \strng{authornamehash}{9e3be27899f738e68cfdce42673ab88e}
+      \strng{authorfullhash}{9e3be27899f738e68cfdce42673ab88e}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
       \field{extradatescope}{labelyear}
       \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{abstract}{Portfolio optimization and the random magnet problem, B. Rosenow, V. Plerou, P. Gopikrishnan, H. E. Stanley}
-      \field{day}{1}
-      \field{issn}{0295-5075}
-      \field{journaltitle}{Europhysics Letters}
+      \field{abstract}{This paper proposes two methods for attributing the risk of a portfolio or system to its components.}
+      \field{day}{10}
+      \field{journaltitle}{Journal of Risk}
       \field{langid}{english}
-      \field{month}{8}
-      \field{number}{4}
-      \field{shortjournal}{Europhys. Lett.}
-      \field{title}{Portfolio Optimization and the Random Magnet Problem}
-      \field{urlday}{17}
-      \field{urlmonth}{7}
-      \field{urlyear}{2024}
-      \field{volume}{59}
-      \field{year}{2002}
+      \field{month}{11}
+      \field{shortjournal}{J. Risk}
+      \field{title}{Nonnegative Risk Components}
+      \field{urlday}{15}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2015}
       \field{dateera}{ce}
       \field{urldateera}{ce}
-      \field{pages}{500}
-      \range{pages}{1}
-      \verb{doi}
-      \verb 10.1209/epl/i2002-00135-4
-      \endverb
-      \verb{file}
-      \verb /Users/nolanalexander/Zotero/storage/PM4M9KXE/Rosenow et al. - 2002 - Portfolio optimization and the random magnet probl.pdf
-      \endverb
       \verb{urlraw}
-      \verb https://iopscience.iop.org/article/10.1209/epl/i2002-00135-4/meta
+      \verb https://www.risk.net/journal-risk/2434097/nonnegative-risk-components
       \endverb
       \verb{url}
-      \verb https://iopscience.iop.org/article/10.1209/epl/i2002-00135-4/meta
+      \verb https://www.risk.net/journal-risk/2434097/nonnegative-risk-components
+      \endverb
+    \endentry
+    \entry{tascheRiskContributionsPerformance1999}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=877cf235d81d4d8f4443c1648be39600}{%
+           family={Tasche},
+           familyi={T\bibinitperiod},
+           given={Dirk},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{877cf235d81d4d8f4443c1648be39600}
+      \strng{fullhash}{877cf235d81d4d8f4443c1648be39600}
+      \strng{bibnamehash}{877cf235d81d4d8f4443c1648be39600}
+      \strng{authorbibnamehash}{877cf235d81d4d8f4443c1648be39600}
+      \strng{authornamehash}{877cf235d81d4d8f4443c1648be39600}
+      \strng{authorfullhash}{877cf235d81d4d8f4443c1648be39600}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Risk adjusted performance measurement for a portfolio involves calculating the risk contribution of each single asset. We show that there is only one definition for the risk contributions which is suitable for performance measurement, namely as derivative of the underlying risk measure in direction of the considered asset weight. We also compute the derivatives for some popular risk measures including the quantile-based value at risk (VaR) in a rather general context. As a consequence we obtain a mean-quantile CAPM.}
+      \field{howpublished}{Working Paper, Lehrstuhl für mathematische Statistik, Technische Universität München}
+      \field{langid}{english}
+      \field{title}{Risk Contributions and Performance Measurement}
+      \field{year}{1999}
+      \field{dateera}{ce}
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/365EEYHU/Tasche - Risk contributions and performance measurement.pdf
       \endverb
     \endentry
   \enddatalist
